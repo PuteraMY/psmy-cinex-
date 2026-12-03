@@ -2,7 +2,8 @@
  * Full-length films and complete long-form documentaries with independently
  * documented open licensing. Source presence alone does not certify playback. Never add unlicensed commercial discovery entries to this list.
  *
- * Native films stream authorized third-party files through HTML5.
+ * Native films stream authorized third-party files through HTML5. Use the
+ * canonical media file URL for playback; keep Commons license pages as links.
  * No film files are downloaded to, or rehosted by, CINEX servers.
  * A link to the original producer/film site is always visible.
  */
@@ -37,7 +38,7 @@ export const FEATURE_FILMS: readonly FeatureFilm[] = [
     synopsis: 'A Dutch documentary by Peter Vlemmix examining surveillance, privacy and the growing power of data collection.',
     embedUrl: 'https://commons.wikimedia.org/wiki/File:FULL_DOCUMENTARY_-_Panopticon_privacy_-_Peter_Vlemmix.webm',
     nativeSource: {
-      url: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/FULL_DOCUMENTARY_-_Panopticon_privacy_-_Peter_Vlemmix.webm',
+      url: 'https://upload.wikimedia.org/wikipedia/commons/0/0e/FULL_DOCUMENTARY_-_Panopticon_privacy_-_Peter_Vlemmix.webm',
       type: 'video/webm',
       host: 'Wikimedia Commons · original licensed documentary',
     },
@@ -60,7 +61,7 @@ export const FEATURE_FILMS: readonly FeatureFilm[] = [
     synopsis: 'Oscar Micheaux’s historic silent drama follows a teacher raising support for a school amid the racial realities of early-twentieth-century America.',
     embedUrl: 'https://commons.wikimedia.org/wiki/File:Within_Our_Gates_(1920).webm',
     nativeSource: {
-      url: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Within_Our_Gates_%281920%29.webm',
+      url: 'https://upload.wikimedia.org/wikipedia/commons/e/e8/Within_Our_Gates_%281920%29.webm',
       type: 'video/webm',
       host: 'Wikimedia Commons · restored silent feature',
     },
@@ -100,7 +101,7 @@ export const FEATURE_FILMS: readonly FeatureFilm[] = [
     synopsis: 'What happens when academic knowledge is locked behind expensive publishing paywalls? A documentary about access to research.',
     embedUrl: 'https://www.youtube-nocookie.com/embed/NBFFa9Tc12c',
     nativeSource: {
-      url: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/2018_documentary_%27Paywall_%E2%80%93_The_Business_of_Scholarship%27.ogg',
+      url: 'https://upload.wikimedia.org/wikipedia/commons/b/bb/2018_documentary_%27Paywall_%E2%80%93_The_Business_of_Scholarship%27.ogg',
       type: 'video/ogg',
       host: 'Wikimedia Commons · licensed Ogg stream',
     },

@@ -170,11 +170,14 @@ test('screening room pause control reflects the paused video state', async ({ pa
 });
 
 test('screening room recovers when the browser rejects play', async ({ page }) => {
+  await stubWikimediaVideo(page);
   await page.goto('/');
   await page.getByRole('button', { name: 'Explore 6 open shorts' }).click();
   await page.getByRole('button', { name: 'USE DIRECT PLAYER' }).click();
+  await page.getByRole('button', { name: 'SWITCH VIDEO SOURCE' }).click();
   const player = page.locator('#screening video');
   await expect(player).toBeVisible();
+  await expect.poll(() => player.evaluate(element => (element as HTMLVideoElement).readyState)).toBeGreaterThanOrEqual(1);
   await player.evaluate(element => {
     (element as HTMLVideoElement).play = () => Promise.reject(new Error('Playback blocked'));
   });
@@ -369,13 +372,13 @@ test('two new legal film streams open in CINEX without YouTube embedding', async
   const catalog = [
     {
       name: 'Panopticon',
-      src: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/FULL_DOCUMENTARY_-_Panopticon_privacy_-_Peter_Vlemmix.webm',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/0/0e/FULL_DOCUMENTARY_-_Panopticon_privacy_-_Peter_Vlemmix.webm',
       license: 'Creative Commons Attribution 3.0',
       rights: 'https://vimeo.com/52165457',
     },
     {
       name: 'Within Our Gates',
-      src: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Within_Our_Gates_%281920%29.webm',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/e/e8/Within_Our_Gates_%281920%29.webm',
       license: 'Public domain in the United States',
       rights: 'https://www.loc.gov/item/mbrs00046435/',
     },
@@ -419,7 +422,7 @@ test('licensed Paywall movie uses CINEX HTML5 player rather than YouTube', async
   await expect(media).toBeVisible();
   await expect(player.locator('iframe')).toHaveCount(0);
   await expect(media.locator('source')).toHaveAttribute(
-    'src', "https://commons.wikimedia.org/wiki/Special:Redirect/file/2018_documentary_%27Paywall_%E2%80%93_The_Business_of_Scholarship%27.ogg"
+    'src', "https://upload.wikimedia.org/wikipedia/commons/b/bb/2018_documentary_%27Paywall_%E2%80%93_The_Business_of_Scholarship%27.ogg"
   );
   await expect(media.locator('source')).toHaveAttribute('type', 'video/ogg');
   await expect(media).toHaveAttribute('controls', '');

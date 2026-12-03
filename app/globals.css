@@ -55,7 +55,7 @@
 
 /* CINEX Feature Cinema: real full-length screenings, no faux-play states. */
 .feature-cinema{margin:44px 0 84px;padding:27px;border:1px solid #ffffff20;border-radius:18px;background:#0b111e}
-.feature-cinema-top{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:27px}
+.feature-cinema-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:27px}
 .feature-cinema-overline{font-size:11px;letter-spacing:.075em;color:#8ad5e3}
 .feature-cinema-top h3{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,3.8vw,46px);letter-spacing:-.06em;margin:8px 0 10px;line-height:1.05;color:#f0f5fb}
 .feature-cinema-top p{font-size:13px;line-height:1.7;color:#a8b7c9;max-width:620px;margin:0}
