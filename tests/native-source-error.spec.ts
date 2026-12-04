@@ -12,3 +12,13 @@ test('native source failure exposes licensed fallback', async ({ page }) => {
   await expect(error.getByRole('link', { name: 'OPEN LICENSED SOURCE' })).toHaveAttribute('href', 'https://www.sitasingstheblues.com/watch.html');
   // Simulated source failure; not a real playback certification.
 });
+
+test('audio-only decode is not represented as successful movie playback', async ({ page }) => {
+  await page.route('https://archive.org/download/**', route => route.abort());
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Play full movie Sita Sings the Blues' }).click();
+  const player = page.locator('.cinex-native-player');
+  await player.locator('video').dispatchEvent('playing');
+  await expect(player.getByRole('status')).toHaveText('Source unavailable');
+  await expect(player.getByRole('link', { name: 'OPEN LICENSED SOURCE' })).toBeVisible();
+});

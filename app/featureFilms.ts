@@ -19,6 +19,7 @@ export type FeatureFilm = {
   nativeSource?: { url: string; type: 'video/mp4' | 'video/ogg' | 'video/webm'; host: string };
   alternateSource?: string;
   image: string;
+  heroImage?: string;
   provider: string;
   sourceUrl: string;
   filmSite: string;
@@ -43,7 +44,7 @@ export const FEATURE_FILMS: readonly FeatureFilm[] = [
       host: 'Wikimedia Commons · original licensed documentary',
     },
     alternateSource: 'https://commons.wikimedia.org/wiki/File:FULL_DOCUMENTARY_-_Panopticon_privacy_-_Peter_Vlemmix.webm',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/FULL_DOCUMENTARY_-_Panopticon_privacy_-_Peter_Vlemmix.webm/640px--FULL_DOCUMENTARY_-_Panopticon_privacy_-_Peter_Vlemmix.webm.jpg',
+    image: '/stills/panopticon.webp',
     provider: 'Wikimedia Commons · 57 minute complete film',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:FULL_DOCUMENTARY_-_Panopticon_privacy_-_Peter_Vlemmix.webm',
     filmSite: 'https://vimeo.com/52165457',
@@ -66,7 +67,7 @@ export const FEATURE_FILMS: readonly FeatureFilm[] = [
       host: 'Wikimedia Commons · restored silent feature',
     },
     alternateSource: 'https://commons.wikimedia.org/wiki/File:Within_Our_Gates_(1920).webm',
-    image: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Within_Our_Gates.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/6/6e/Within_Our_Gates.jpg',
     provider: 'Wikimedia Commons · original 1920 feature',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Within_Our_Gates_(1920).webm',
     filmSite: 'https://www.loc.gov/item/mbrs00046435/',
@@ -117,6 +118,7 @@ export const FEATURE_FILMS: readonly FeatureFilm[] = [
   },
   {
     id: 'sita-sings-the-blues',
+    heroImage: '/stills/sita-press.webp',
     title: 'Sita Sings the Blues',
     year: 2008,
     minutes: 81,

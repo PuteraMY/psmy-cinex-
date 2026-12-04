@@ -1,8 +1,10 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { Bookmark, Play, Search } from 'lucide-react';
 import { FEATURE_FILMS, formatFeatureRuntime, type FeatureFilm } from './featureFilms';
 import CINEXFilmPlayer from './CINEXFilmPlayer';
+import RailControls from './RailControls';
 import { useDialogFocus } from './useDialogFocus';
 
 const WATCHLIST_KEY = 'cinex-feature-film-list-v1';
@@ -51,6 +53,9 @@ export default function FeatureFilmLibrary() {
     );
   }, [genre, query, savedIds, showSaved]);
 
+  const isFiltered = Boolean(query.trim()) || genre !== 'All films' || showSaved;
+  const clearFilters = () => { setQuery(''); setGenre('All films'); setShowSaved(false); };
+
   const selected = FEATURE_FILMS.find(movie => movie.id === selectedId);
   const lastMovie = CINEX_FEATURES.find(movie => movie.id === lastSelected);
   const dialogRef = useDialogFocus(Boolean(selected), () => setSelectedId(null));
@@ -85,23 +90,25 @@ export default function FeatureFilmLibrary() {
     <section className="feature-cinema" aria-labelledby="feature-cinema-title">
       <div className="feature-cinema-top">
         <div>
-          <span className="feature-cinema-overline">Full-length cinema / Free and licensed</span>
-          <h3 id="feature-cinema-title">Available to watch in CINEX</h3>
-          <p>These are the full-length films with approved direct video sources for the CINEX player. No trailers or YouTube embeds.</p>
+          <h2 id="feature-cinema-title">Available to watch in CINEX</h2>
+          <p>Free, licensed full films. Select a title to open the CINEX player.</p>
         </div>
-        <span className="feature-film-count">{CINEX_FEATURES.length} full films available</span>
+        <div className="cinex-shelf-meta">
+          <span className="feature-film-count">{CINEX_FEATURES.length} full films available</span>
+          <RailControls railId="full-film-rail" label="full films" count={matchingFilms.length} />
+        </div>
       </div>
 
       <div className="feature-toolbar">
-        <input
+        <div className="feature-search-field"><Search size={17} aria-hidden="true"/><input
           type="search"
           className="feature-search"
           aria-label="Search full movies"
-          placeholder="Search a full movie..."
+          placeholder="Search full films"
           value={query}
           onChange={event => setQuery(event.target.value)}
-        />
-        <div className="feature-genre-tabs" aria-label="Filter full movies">
+        /></div>
+        <div className="feature-genre-tabs" role="group" aria-label="Filter full movies">
           {(['All films', ...availableGenres] as Genre[]).map(item =>
             <button key={item} type="button"
               className={'feature-filter' + (genre === item ? ' active' : '')}
@@ -115,46 +122,47 @@ export default function FeatureFilmLibrary() {
         </div>
       </div>
 
+      <p className="cinex-visually-hidden" role="status">{isFiltered ? `${matchingFilms.length} of ${CINEX_FEATURES.length} full films shown` : ''}</p>
       {matchingFilms.length ? (
-        <div className="feature-film-grid" aria-label="Full-length movie selection">
+        <div className="feature-film-grid cinex-rail" id="full-film-rail" role="region" aria-label="Full-length movie selection">
           {matchingFilms.map(movie => {
             const saved = savedIds.includes(movie.id);
             return (
               <article className={'feature-film-card' + (selectedId === movie.id ? ' watching' : '')} key={movie.id}>
-                <div className="feature-film-image">
-                  <img src={movie.image} alt="" loading="lazy" />
+                <div className="feature-film-image" data-genre={movie.type}>
+                  <span className="feature-cover-fallback" aria-hidden="true">{movie.title}</span>
+                  <img src={movie.image} alt="" loading="lazy" decoding="async"
+                    ref={img => { if (img?.complete && img.naturalWidth) img.dataset.ready = 'true'; }}
+                    onLoad={event => { event.currentTarget.dataset.ready = 'true'; }}
+                    onError={event => { delete event.currentTarget.dataset.ready; }} />
                   <span className="feature-film-time">{formatFeatureRuntime(movie.minutes)}</span>
                 </div>
                 <div className="feature-film-body">
-                  <p className="feature-film-meta">{movie.year} · {movie.type} · {movie.nativeSource ? 'WATCH IN CINEX' : 'EXTERNAL PROVIDER ONLY'}</p>
+                  <p className="feature-film-meta">{movie.type} <span>{movie.year}</span></p>
                   <h4>{movie.title}</h4>
                   <p className="feature-film-description">{movie.synopsis}</p>
                   <div className="feature-film-actions">
-                    {movie.nativeSource
-                      ? <button type="button" className="btn primary"
-                          aria-label={'Play full movie ' + movie.title}
-                          onClick={() => playFilm(movie)}>WATCH IN CINEX</button>
-                      : <a className="btn feature-external-link" href={movie.sourceUrl}
-                          target="_blank" rel="noopener noreferrer"
-                          aria-label={'Watch ' + movie.title + ' on external provider'}>WATCH AT PROVIDER</a>}
+                    <button type="button" className="btn primary cinex-ticket"
+                      aria-label={'Play full movie ' + movie.title}
+                      onClick={() => playFilm(movie)}><Play size={15} fill="currentColor" aria-hidden="true"/> Watch film</button>
                     <button type="button" className="feature-save"
                       aria-label={(saved ? 'Remove from' : 'Add to') + ' full movie watchlist: ' + movie.title}
                       aria-pressed={saved} onClick={() => toggleSaved(movie.id)}
-                      title={saved ? 'Remove from saved' : 'Save movie'}>{saved ? '♥' : '♡'}</button>
+                      title={saved ? 'Remove from saved' : 'Save movie'}><Bookmark size={17} fill={saved ? 'currentColor' : 'none'} aria-hidden="true"/></button>
                   </div>
                 </div>
               </article>
             );
           })}
         </div>
-      ) : <p className="feature-empty">No playable full movies match this filter. Try a different genre or search.</p>}
+      ) : <div className="feature-empty"><p>{showSaved && !savedIds.length ? 'No films saved yet. Use the bookmark button to save a film.' : 'No films match these filters.'}</p><button type="button" className="btn" onClick={clearFilters}>Show all films</button></div>}
 
       {lastMovie && !selected && (
-        <div className="feature-recent-film" aria-live="polite">
-          <span>Last selected: <strong>{lastMovie.title}</strong></span>
+        <div className="feature-recent-film">
+          <span>Last opened: <strong>{lastMovie.title}</strong></span>
           {lastMovie.nativeSource && (
             <button type="button" className="btn" onClick={() => playFilm(lastMovie)}>
-              CONTINUE IN CINEX
+              Open film again
             </button>
           )}
         </div>

@@ -20,7 +20,7 @@ test('desktop/mobile navigation, refresh and filtering', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'CINEX QA Beta' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'CINEX QA Alpha' })).toHaveCount(0);
   await page.getByRole('searchbox', { name: 'Search titles' }).fill('');
-  await page.getByRole('combobox', { name: 'Genre' }).selectOption('Adventure');
+  await page.getByRole('combobox', { name: 'Genre', exact: true }).selectOption('Adventure');
   await expect(page.getByRole('heading', { name: 'CINEX QA Alpha' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'CINEX QA Beta' })).toHaveCount(0);
   await page.reload();
@@ -191,14 +191,14 @@ test('screening room recovers when the browser rejects play', async ({ page }) =
 });
 
 
-test('screening selects an available MP4 mirror and exposes progress/source status', async ({ page }) => {
+test('screening selects the Blender-hosted MP4 and exposes progress/source status', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Explore 6 open shorts' }).click();
   await page.getByRole('button', { name: 'USE DIRECT PLAYER' }).click();
   await expect(page.locator('#screening video source')).toHaveAttribute(
-    'src', 'https://uploads.video-commander.com/sample/BigBuckBunny.mp4'
+    'src', 'https://video.blender.org/object-storage/web_videos/bf1f3fb5-b119-4f9f-9930-8e20e892b898-480.mp4'
   );
-  await expect(page.locator('#screening .screening-status')).toContainText('Source: 720p mirror');
+  await expect(page.locator('#screening .screening-status')).toContainText('Source: Blender · 480p');
   await expect(page.locator('#screening .screening-status')).toContainText('00:00');
 });
 
@@ -303,7 +303,14 @@ test('film selection switches official embeds and updates license and source lin
     await expect(page.locator('.open-movie-credits')).toContainText(item.license);
     await expect(page.getByRole('link', { name: 'OPEN ON BLENDER' }))
       .toHaveAttribute('href', 'https://video.blender.org/w/' + item.id);
-    await expect(page.getByRole('button', { name: 'USE DIRECT PLAYER' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'USE DIRECT PLAYER' }).click();
+    const player = page.getByLabel(item.name + ' film player');
+    await expect(player).toBeVisible();
+    await expect(player.locator('source')).toHaveAttribute(
+      'src', /^https:\/\/video\.blender\.org\/object-storage\/web_videos\/[a-f0-9-]+-480\.mp4$/
+    );
+    await page.getByRole('button', { name: 'BLENDER PLAYER', exact: true }).click();
+    await expect(page.locator('#screening iframe')).toBeVisible();
   }
 
   await page.getByRole('button', { name: 'Watch Big Buck Bunny' }).click();
@@ -327,7 +334,7 @@ test('open movies shelf remains selectable at 320px without horizontal overflow'
 test('watch homepage shows only actual CINEX streams, with matching hero art and title', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /SITA SINGS/ })).toBeVisible();
-  await expect(page.locator('.hero-bg')).toHaveAttribute('style', /RzTg7YXuy34/);
+  await expect(page.locator('.hero-bg')).toHaveAttribute('style', /sita-press\.webp/);
   await expect(page.locator('.feature-film-card')).toHaveCount(4);
   await expect(page.locator('.feature-film-count')).toContainText('4 full films available');
   await expect(page.locator('#discover')).toHaveCount(0);
