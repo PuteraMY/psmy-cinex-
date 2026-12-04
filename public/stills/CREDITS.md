@@ -40,3 +40,12 @@ No film or audio files are stored here.
   [Eric Kissack](https://eric-kissack.squarespace.com/directing/the-gunfighter)
   and [The Corporation](https://thecorporation.com/see-it/).
   The Hunt for Gollum is an independent fan film, not a studio release.
+
+### Expanded English feature catalogue
+
+New feature cards reference artwork served by [Plex](https://watch.plex.tv/),
+[FilmRise Movies](https://www.youtube.com/@FilmRiseMovies), and
+[Elliander Pictures](https://www.youtube.com/watch?v=4Q_I9NOuShI).
+The repository stores the provider links and original catalogue summaries, not
+the films or their promotional assets. A provider listing is not a guarantee
+that a particular territory, device or account can play a film.

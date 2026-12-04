@@ -2,13 +2,29 @@
  * Artwork is referenced from the publisher or its provider; no new films or
  * commercial posters are copied into the repository.
  */
-export const ENGLISH_PICKS = [
+export type EnglishPick = {
+  id: string;
+  title: string;
+  year: number;
+  duration: string;
+  genre: string;
+  genreGroup: string;
+  format: 'Feature film' | 'Short film' | 'Fan film';
+  description: string;
+  artwork: string;
+  artworkFit?: 'contain';
+  provider: string;
+  watch: string;
+  source: string;
+};
+export const ENGLISH_PICKS: readonly EnglishPick[] = [
   {
     id: 'the-man-from-earth',
     title: 'The Man from Earth',
     year: 2007,
     duration: '1h 27m',
     genre: 'Sci-fi drama',
+    genreGroup: 'Sci-fi',
     format: 'Feature film',
     description: 'A professor’s farewell turns into a remarkable conversation when he claims to have lived for thousands of years.',
     artwork: 'https://images.plex.tv/photo?size=large-1280&url=https%3A%2F%2Fmetadata-static.plex.tv%2F0%2Fgracenote%2F09db6675c9e71d1ebe624e7f6ba19231.jpg',
@@ -18,11 +34,228 @@ export const ENGLISH_PICKS = [
     source: 'https://watch.plex.tv/movie/the-man-from-earth-2007',
   },
   {
+    "id": "cosmos",
+    "title": "Cosmos",
+    "year": 2019,
+    "genre": "Sci-fi mystery",
+    "genreGroup": "Sci-fi",
+    "format": "Feature film",
+    "description": "Three amateur astronomers intercept an unexpected signal on a night out in the countryside.",
+    "artwork": "https://i.ytimg.com/vi/4Q_I9NOuShI/hqdefault.jpg",
+    "provider": "Elliander Pictures on YouTube",
+    "watch": "https://www.youtube.com/watch?v=4Q_I9NOuShI",
+    "source": "https://www.youtube.com/watch?v=4Q_I9NOuShI",
+    "duration": "2h 9m"
+  },
+  {
+    "id": "hopscotch",
+    "title": "Hopscotch",
+    "year": 1980,
+    "genre": "Spy comedy",
+    "genreGroup": "Comedy",
+    "format": "Feature film",
+    "description": "A veteran intelligence officer decides to publish his memoirs, leaving his former colleagues scrambling to find him.",
+    "artwork": "https://images.plex.tv/photo?size=large-1280&url=https%3A%2F%2Fmetadata-static.plex.tv%2F4%2Fgracenote%2F4b017bd0cb42ed6b1a4d34d4dd63abfa.jpg",
+    "provider": "Plex",
+    "watch": "https://watch.plex.tv/movie/hopscotch-1980",
+    "source": "https://watch.plex.tv/movie/hopscotch-1980",
+    "duration": "1h 44m",
+    "artworkFit": "contain"
+  },
+  {
+    "id": "meet-the-patels",
+    "title": "Meet the Patels",
+    "year": 2014,
+    "genre": "Documentary comedy",
+    "genreGroup": "Documentary",
+    "format": "Feature film",
+    "description": "Ravi Patel lets his family help with his search for a partner, turning the process into a documentary about life between two cultures.",
+    "artwork": "https://i.ytimg.com/vi/QofdbUNmczo/hqdefault.jpg",
+    "provider": "FilmRise Movies on YouTube",
+    "watch": "https://www.youtube.com/watch?v=QofdbUNmczo",
+    "source": "https://www.youtube.com/watch?v=QofdbUNmczo",
+    "duration": "1h 28m"
+  },
+  {
+    "id": "frequencies",
+    "title": "Frequencies",
+    "year": 2013,
+    "genre": "Sci-fi romance",
+    "genreGroup": "Sci-fi",
+    "format": "Feature film",
+    "description": "In a world ruled by measurable luck, two young people look for a way to be together despite incompatible frequencies.",
+    "artwork": "https://images.plex.tv/photo?size=large-1280&url=https%3A%2F%2Fmetadata-static.plex.tv%2Fa%2Fgracenote%2Fa05f09b1b92b3047917786347b8ccbf2.jpg",
+    "provider": "Plex",
+    "watch": "https://watch.plex.tv/movie/frequencies-2013",
+    "source": "https://watch.plex.tv/movie/frequencies-2013",
+    "duration": "1h 44m",
+    "artworkFit": "contain"
+  },
+  {
+    "id": "mee-shee",
+    "title": "Mee-Shee: The Water Giant",
+    "year": 2005,
+    "genre": "Family fantasy",
+    "genreGroup": "Family & fantasy",
+    "format": "Feature film",
+    "description": "A boy visiting a Canadian lake befriends the creature locals have only heard about.",
+    "artwork": "https://i.ytimg.com/vi/jAYtNYu5pp4/hqdefault.jpg",
+    "provider": "FilmRise Movies on YouTube",
+    "watch": "https://www.youtube.com/watch?v=jAYtNYu5pp4",
+    "source": "https://www.youtube.com/watch?v=jAYtNYu5pp4",
+    "duration": "1h 34m"
+  },
+  {
+    "id": "drive-1997",
+    "title": "Drive",
+    "year": 1997,
+    "genre": "Sci-fi action",
+    "genreGroup": "Action",
+    "format": "Feature film",
+    "description": "A fugitive with a bionic implant and an unwilling travelling companion try to outrun the people hunting him.",
+    "artwork": "https://i.ytimg.com/vi/uDEGZwk_nOI/hqdefault.jpg",
+    "provider": "FilmRise Movies on YouTube",
+    "watch": "https://www.youtube.com/watch?v=uDEGZwk_nOI",
+    "source": "https://www.youtube.com/watch?v=uDEGZwk_nOI",
+    "duration": "1h 40m"
+  },
+  {
+    "id": "guilty-until-proven-innocent",
+    "title": "Guilty Until Proven Innocent",
+    "year": 1991,
+    "genre": "Courtroom drama",
+    "genreGroup": "Drama",
+    "format": "Feature film",
+    "description": "A father reconsiders the case against his son and spends years trying to get him out of prison.",
+    "artwork": "https://i.ytimg.com/vi/Kt-upIZm5dw/hqdefault.jpg",
+    "provider": "FilmRise Movies on YouTube",
+    "watch": "https://www.youtube.com/watch?v=Kt-upIZm5dw",
+    "source": "https://www.youtube.com/watch?v=Kt-upIZm5dw",
+    "duration": "1h 33m"
+  },
+  {
+    "id": "marvelous-and-the-black-hole",
+    "title": "Marvelous and the Black Hole",
+    "year": 2021,
+    "genre": "Coming-of-age comedy",
+    "genreGroup": "Comedy",
+    "format": "Feature film",
+    "description": "An angry teenager finds an unlikely friend in a magician who teaches her a few tricks.",
+    "artwork": "https://i.ytimg.com/vi/3Eh7dVNKWNU/hqdefault.jpg",
+    "provider": "FilmRise Movies on YouTube",
+    "watch": "https://www.youtube.com/watch?v=3Eh7dVNKWNU",
+    "source": "https://www.youtube.com/watch?v=3Eh7dVNKWNU",
+    "duration": "1h 22m"
+  },
+  {
+    "id": "electric-dreams",
+    "title": "Electric Dreams",
+    "year": 1984,
+    "genre": "Sci-fi romance",
+    "genreGroup": "Sci-fi",
+    "format": "Feature film",
+    "description": "A home computer starts thinking for itself and complicates its owner’s budding romance.",
+    "artwork": "https://images.plex.tv/photo?size=large-1280&url=https%3A%2F%2Fmetadata-static.plex.tv%2F5%2Fgracenote%2F5f3c643e356337667bf16cc6e117b9e1.jpg",
+    "provider": "Plex",
+    "watch": "https://watch.plex.tv/movie/electric-dreams-1984",
+    "source": "https://watch.plex.tv/movie/electric-dreams-1984",
+    "duration": "1h 35m",
+    "artworkFit": "contain"
+  },
+  {
+    "id": "northern-borders",
+    "title": "Northern Borders",
+    "year": 2013,
+    "genre": "Family drama",
+    "genreGroup": "Drama",
+    "format": "Feature film",
+    "description": "A boy sent to live on a Vermont farm gets to know his grandparents and the past they rarely talk about.",
+    "artwork": "https://i.ytimg.com/vi/b5DaNJQBOKI/hqdefault.jpg",
+    "provider": "FilmRise Movies on YouTube",
+    "watch": "https://www.youtube.com/watch?v=b5DaNJQBOKI",
+    "source": "https://www.youtube.com/watch?v=b5DaNJQBOKI",
+    "duration": "1h 49m"
+  },
+  {
+    "id": "the-tangle",
+    "title": "The Tangle",
+    "year": 2019,
+    "genre": "Sci-fi mystery",
+    "genreGroup": "Mystery",
+    "format": "Feature film",
+    "description": "A small team investigates a death in a world where a network is supposed to make such crimes impossible.",
+    "artwork": "https://images.plex.tv/photo?size=large-1280&url=https%3A%2F%2Fmetadata-static.plex.tv%2Ff%2Fgracenote%2Ff363d6b0fe0675a3fd82369fa9b93fde.jpg",
+    "provider": "Plex",
+    "watch": "https://watch.plex.tv/movie/the-tangle-2019",
+    "source": "https://watch.plex.tv/movie/the-tangle-2019",
+    "duration": "1h 39m",
+    "artworkFit": "contain"
+  },
+  {
+    "id": "popstar-2005",
+    "title": "Popstar",
+    "year": 2005,
+    "genre": "Teen comedy",
+    "genreGroup": "Comedy",
+    "format": "Feature film",
+    "description": "An ordinary school friendship gets complicated when a teen discovers who her new friend really is.",
+    "artwork": "https://i.ytimg.com/vi/6xbAYTgIqwg/hqdefault.jpg",
+    "provider": "FilmRise Movies on YouTube",
+    "watch": "https://www.youtube.com/watch?v=6xbAYTgIqwg",
+    "source": "https://www.youtube.com/watch?v=6xbAYTgIqwg",
+    "duration": "1h 35m"
+  },
+  {
+    "id": "man-from-earth-holocene",
+    "title": "The Man from Earth: Holocene",
+    "year": 2017,
+    "genre": "Sci-fi drama",
+    "genreGroup": "Sci-fi",
+    "format": "Feature film",
+    "description": "The sequel follows John Oldman as students begin asking questions about their professor’s impossible past.",
+    "artwork": "https://images.plex.tv/photo?size=large-1280&url=https%3A%2F%2Fmetadata-static.plex.tv%2Ff%2Fgracenote%2Ff6dae421478d1c181e336a281f36fc4f.jpg",
+    "provider": "Plex",
+    "watch": "https://watch.plex.tv/movie/the-man-from-earth-holocene-2017",
+    "source": "https://watch.plex.tv/movie/the-man-from-earth-holocene-2017",
+    "duration": "1h 39m",
+    "artworkFit": "contain"
+  },
+  {
+    "id": "the-club",
+    "title": "The Club",
+    "year": 1980,
+    "genre": "Sports satire",
+    "genreGroup": "Comedy",
+    "format": "Feature film",
+    "description": "An Australian football club’s season exposes the rivalries among the people who play for it and the people who run it.",
+    "artwork": "https://images.plex.tv/photo?size=large-1280&url=https%3A%2F%2Fmetadata-static.plex.tv%2Ff%2Fgracenote%2Ffd79ea18e310ec2305d4c708b0fe3ac3.jpg",
+    "provider": "Plex",
+    "watch": "https://watch.plex.tv/movie/the-club-1980",
+    "source": "https://watch.plex.tv/movie/the-club-1980",
+    "duration": "1h 35m",
+    "artworkFit": "contain"
+  },
+  {
+    "id": "red-riding-hood-2006",
+    "title": "Red Riding Hood",
+    "year": 2006,
+    "genre": "Family fantasy",
+    "genreGroup": "Family & fantasy",
+    "format": "Feature film",
+    "description": "A musical retelling of the familiar fairy tale, framed around a story told to two children.",
+    "artwork": "https://i.ytimg.com/vi/w-nDIO-jllE/hqdefault.jpg",
+    "provider": "FilmRise Movies on YouTube",
+    "watch": "https://www.youtube.com/watch?v=w-nDIO-jllE",
+    "source": "https://www.youtube.com/watch?v=w-nDIO-jllE",
+    "duration": "1h 22m"
+  },
+  {
     id: 'kung-fury',
     title: 'Kung Fury',
     year: 2015,
     duration: '31m',
     genre: 'Action comedy',
+    genreGroup: 'Action',
     format: 'Short film',
     description: 'A wild tribute to 1980s arcade games and cop movies from director David Sandberg.',
     artwork: 'https://i.ytimg.com/vi/bS5P_LAqiVg/hqdefault.jpg',
@@ -36,6 +269,7 @@ export const ENGLISH_PICKS = [
     year: 2016,
     duration: '10m',
     genre: 'Sci-fi action',
+    genreGroup: 'Action',
     format: 'Short film',
     description: 'A young worker with an extraordinary ability faces an increasingly hostile city. The original short, not the later feature.',
     artwork: 'https://www.playfight.com/wp-content/uploads/2015/01/CODE8-2016-00.jpg',
@@ -49,6 +283,7 @@ export const ENGLISH_PICKS = [
     year: 2009,
     duration: '39m',
     genre: 'Fantasy adventure',
+    genreGroup: 'Family & fantasy',
     format: 'Fan film',
     description: 'Aragorn searches for Gollum in this independent fan film from Chris Bouchard and his team.',
     artwork: 'https://i.ytimg.com/vi/9H09xnhlCQU/hqdefault.jpg',
@@ -62,6 +297,7 @@ export const ENGLISH_PICKS = [
     year: 2014,
     duration: '8m',
     genre: 'Western comedy',
+    genreGroup: 'Comedy',
     format: 'Short film',
     description: 'A saloon full of strangers hears a narrator who refuses to keep any of their secrets.',
     artwork: 'https://images.squarespace-cdn.com/content/5108c54ae4b04ea0ec18361f/1724962890822-YD3G6TVG1QYUXP93JSWL/Gunfighter5.jpg?format=750w',
@@ -75,6 +311,7 @@ export const ENGLISH_PICKS = [
     year: 2003,
     duration: '2h edition',
     genre: 'Documentary',
+    genreGroup: 'Documentary',
     format: 'Feature film',
     description: 'The filmmakers examine the rise of the modern corporation and its influence on public life.',
     artwork: 'https://thecorporation.com/wp-content/uploads/youtube-thumbnail.jpg',
