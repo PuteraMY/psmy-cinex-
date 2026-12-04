@@ -20,7 +20,7 @@ test('desktop/mobile navigation, refresh and filtering', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'CINEX QA Beta' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'CINEX QA Alpha' })).toHaveCount(0);
   await page.getByRole('searchbox', { name: 'Search titles' }).fill('');
-  await page.getByRole('combobox', { name: 'Genre' }).selectOption('Adventure');
+  await page.getByRole('combobox', { name: 'Genre', exact: true }).selectOption('Adventure');
   await expect(page.getByRole('heading', { name: 'CINEX QA Alpha' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'CINEX QA Beta' })).toHaveCount(0);
   await page.reload();
