@@ -1,0 +1,288 @@
+/* The CINEX programme: one framed still, followed by the screening list.
+   The theater and media controls deliberately keep their own existing styles. */
+:root {
+  --cinex-ink: #11131d;
+  --cinex-stage: #161925;
+  --cinex-paper: #f4f0e7;
+  --cinex-muted: #b9b7ba;
+  --cinex-ticket: #f4c9ab;
+  --cinex-line: #363842;
+}
+body { background: var(--cinex-ink); }
+.cinex-skip {
+  position: fixed; z-index: 100; top: 8px; left: 8px; padding: 12px 18px;
+  color: var(--cinex-ink); background: var(--cinex-paper);
+  transform: translateY(-160%);
+}
+.cinex-skip:focus { transform: translateY(0); }
+.cinex-visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.cinex-masthead {
+  height: auto; min-height: 66px; column-gap: 20px; background: var(--cinex-ink);
+  border-color: var(--cinex-line); backdrop-filter: none;
+}
+.cinex-masthead .brand, .footer .brand { color: var(--cinex-paper); font-family: Georgia, serif; }
+.cinex-masthead .brand span, .footer .brand span { color: var(--cinex-ticket); }
+.cinex-masthead .nav { gap: clamp(9px, 1.6vw, 24px); align-items: center; }
+.cinex-masthead .nav button, .cinex-masthead .nav a.watch-free-nav {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-size: 12px; color: var(--cinex-muted); padding: 7px 5px;
+  border: 0; background: none; border-radius: 0; white-space: nowrap;
+}
+.cinex-masthead .nav a.watch-free-nav {
+  color: var(--cinex-paper); box-shadow: inset 0 -1px var(--cinex-ticket);
+}
+.cinex-masthead .nav button:hover, .cinex-masthead .nav button.active { color: var(--cinex-paper); }
+.cinex-masthead .top-right { color: var(--cinex-muted); letter-spacing: .04em; font-size: 11px; }
+.cinex-program .hero {
+  display: block; position: static; height: auto; min-height: 0; padding: 0;
+  background: var(--cinex-stage); border-bottom: 1px solid var(--cinex-line);
+}
+.cinex-program .cinex-hero-shell {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+  align-items: center; gap: clamp(24px, 4.5vw, 86px); padding-block: clamp(38px, 7vw, 104px);
+}
+.cinex-program .hero-content { position: static; color: var(--cinex-paper); }
+.cinex-program .cinex-premiere {
+  width: fit-content; color: var(--cinex-ticket); margin: 0 0 18px; padding-bottom: 6px;
+  border-bottom: 1px solid currentColor; font-size: 12px; font-weight: 800; line-height: 1.25;
+}
+.cinex-program .hero h1 {
+  margin: 0; font-family: Georgia, serif; font-size: clamp(39px, 5.25vw, 88px); font-weight: 700;
+  letter-spacing: -.084em; line-height: .92; text-shadow: none; overflow-wrap: normal;
+}
+.cinex-program .cinex-hero-synopsis {
+  color: #d2cfd0; font-size: clamp(14px, 1.22vw, 17px); line-height: 1.55;
+  margin: 22px 0 0; max-width: 32rem;
+}
+.cinex-hero-meta {
+  display: flex; flex-wrap: wrap; gap: 6px 0; list-style: none;
+  padding: 0; margin: 14px 0 0; color: var(--cinex-muted); font-size: 12px;
+}
+.cinex-hero-meta li + li { border-left: 1px solid #66616a; margin-left: 10px; padding-left: 10px; }
+.cinex-program .hero .actions { margin-top: 23px; }
+.cinex-ticket.btn.primary, .cinex-program .cinex-hero-library {
+  min-height: 44px; padding: 10px 14px; gap: 9px; border-radius: 5px;
+}
+.cinex-ticket.btn.primary { background: var(--cinex-ticket); color: #231917; }
+.cinex-program .cinex-hero-library { background: transparent; color: var(--cinex-paper); }
+.cinex-program .cinex-ticket:hover, .cinex-program .cinex-hero-library:hover { transform: none; box-shadow: none; }
+.cinex-hero-still { margin: 0; padding: 7px; border: 1px solid #484552; background: #0f1118; min-width: 0; }
+.cinex-hero-still .hero-bg {
+  position: static; display: block; aspect-ratio: 1.68; background-size: cover;
+  background-position: 50% 48%; filter: none; background-color: #262c40;
+}
+.cinex-hero-still figcaption {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
+  gap: 4px 12px; padding: 8px 3px 1px; font-size: 11px; line-height: 1.4; color: var(--cinex-muted);
+}
+.cinex-hero-still figcaption span:first-child { color: var(--cinex-paper); font-weight: 700; }
+.cinex-program .screening { padding: clamp(30px, 5.2vw, 76px) 0; background: var(--cinex-ink); }
+.cinex-program .feature-cinema {
+  padding: 0; margin: 0; border: 0; border-radius: 0; background: none;
+}
+.cinex-program .feature-cinema-top {
+  align-items: flex-end; margin-bottom: 20px; gap: 12px; flex-direction: row;
+}
+.cinex-program .feature-cinema-top h2 {
+  font-family: Georgia, serif; font-size: clamp(26px, 3.15vw, 52px); line-height: 1.05; letter-spacing: -.052em;
+  margin: 0 0 9px; color: var(--cinex-paper);
+}
+.cinex-program .feature-cinema-top p,
+.cinex-program .feature-film-count { color: var(--cinex-muted); }
+.cinex-program .feature-film-count {
+  border: 0; border-radius: 0; padding: 0 0 4px; align-self: auto;
+  font-size: 11px; white-space: nowrap;
+}
+.cinex-program .feature-toolbar {
+  margin-bottom: 20px; padding: 12px 0; border-block: 1px solid var(--cinex-line);
+}
+.feature-search-field { position: relative; min-width: 0; flex: 1 1 205px; }
+.feature-search-field svg { position: absolute; top: 14px; left: 13px; color: #c1bdc1; pointer-events: none; }
+.cinex-program .feature-search {
+  display: block; width: 100%; min-width: 0; border-radius: 5px; padding-left: 38px;
+  background: #1d202d; border-color: #5b5b67;
+}
+.cinex-program .feature-search::placeholder { color: #b9b7bd; }
+.cinex-program .feature-genre-tabs { gap: 5px; }
+.cinex-program .feature-filter {
+  background: transparent; color: #d0ccd0; border-color: transparent; border-radius: 4px;
+  min-height: 44px; padding: 8px 10px; font-size: 12px; font-weight: 700;
+}
+.cinex-program .feature-filter.active {
+  background: #2a2530; border-color: #6c5c65; color: var(--cinex-ticket);
+}
+.cinex-program .feature-filter:hover { background: #242632; }
+.cinex-program .feature-film-grid {
+  max-width: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(13px, 2vw, 30px);
+}
+.cinex-program .feature-film-card {
+  padding: 0 0 13px; background: transparent; border: 0; border-bottom: 1px solid var(--cinex-line);
+  border-radius: 0; transform: none; transition: none;
+}
+.cinex-program .feature-film-card:hover { transform: none; }
+.cinex-program .feature-film-card.watching { border-color: var(--cinex-ticket); }
+.cinex-program .feature-film-image {
+  aspect-ratio: 1.65; border-radius: 5px; background: #3b3d56;
+}
+.cinex-program .feature-film-image[data-genre="Classic"] { background: repeating-linear-gradient(90deg, #283040 0 10px, #303949 10px 12px); }
+.cinex-program .feature-film-image[data-genre="Documentary"] { background: repeating-linear-gradient(135deg, #273541 0 12px, #2d3f4f 12px 14px); }
+.feature-cover-fallback {
+  position: absolute; inset: 0; display: grid; place-content: center;
+  margin: 0; padding: 18px 12px; text-align: center; overflow-wrap: anywhere;
+  font: 700 clamp(14px, 2.1vw, 33px)/1.01 Georgia, serif;
+  letter-spacing: -.045em; color: #ede8e4;
+}
+.cinex-program .feature-film-image img {
+  position: relative; visibility: hidden;
+}
+.cinex-program .feature-film-image img[data-ready="true"] { visibility: visible; }
+.cinex-program .feature-film-image:has(img[data-ready="true"]) .feature-cover-fallback { visibility: hidden; }
+.cinex-program .feature-film-time {
+  bottom: 7px; right: 7px; border: 0; padding: 3px 6px; background: #0c0d15ef; color: var(--cinex-paper);
+}
+.cinex-program .feature-film-body { padding: 12px 0 0; gap: 7px; }
+.cinex-program .feature-film-meta {
+  display: flex; gap: 7px; flex-wrap: wrap;
+  font-size: 11px; text-transform: none; letter-spacing: 0; line-height: 1.3; color: var(--cinex-ticket);
+}
+.cinex-program .feature-film-meta span { color: var(--cinex-muted); }
+.cinex-program .feature-film-body h4 {
+  color: var(--cinex-paper); font-size: clamp(17px, 1.65vw, 23px);
+  letter-spacing: -.032em; line-height: 1.16; overflow-wrap: anywhere;
+}
+.cinex-program .feature-film-description { color: var(--cinex-muted); font-size: 12px; line-height: 1.55; }
+.cinex-program .feature-film-actions { gap: 7px; margin-top: 4px; }
+.cinex-program .feature-film-actions .btn {
+  min-width: 0; flex: 1; padding: 8px 4px; gap: 5px; font-size: 11px; justify-content: center;
+  overflow-wrap: anywhere; white-space: normal;
+}
+.cinex-program .feature-save {
+  color: var(--cinex-paper); border-color: #5e5b67; border-radius: 5px; background: transparent;
+}
+.cinex-program .feature-save[aria-pressed="true"] { color: var(--cinex-ticket); background: #2a2530; border-color: #6c5c65; }
+.cinex-program .feature-empty {
+  padding: 25px 16px; border: 1px dashed #6c6671; text-align: center; color: var(--cinex-muted);
+}
+.cinex-program .feature-empty p { margin: 0 auto 12px; }
+.cinex-program .feature-empty .btn { min-height: 44px; }
+.cinex-program .feature-recent-film { color: var(--cinex-muted); }
+.cinex-program .cinex-open-shorts { margin-top: 33px; padding-top: 17px; border-color: var(--cinex-line); }
+.cinex-program .cinex-shorts-toggle {
+  background: #1d202d; border-color: #565664; border-radius: 5px; color: var(--cinex-paper);
+}
+.cinex-program .cinex-shorts-toggle small { color: var(--cinex-muted); }
+.cinex-program #discover { border-top: 1px solid var(--cinex-line); }
+.cinex-program #discover h2 { color: var(--cinex-paper); }
+.cinex-program #discover .count { color: var(--cinex-muted); font-size: 12px; white-space: nowrap; }
+.cinex-program .section-desc strong { color: var(--cinex-ticket); font-size: 11px; }
+@media(max-width: 950px) {
+  .cinex-program .feature-film-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media(max-width: 680px) {
+  .cinex-masthead { flex-wrap: wrap; padding-block: 7px; row-gap: 3px; }
+  .cinex-masthead .nav { flex: 1 1 auto; width: auto; gap: 9px; justify-content: flex-end; }
+  .cinex-masthead .nav:has([aria-expanded="true"]) {
+    justify-content: flex-start; flex-basis: 100%; order: 2;
+  }
+  .cinex-program .cinex-hero-shell { grid-template-columns: minmax(0,1fr); gap: 20px; padding-block: 16px 25px; }
+  .cinex-hero-still { grid-row: 1; padding: 5px; }
+  .cinex-hero-still .hero-bg { aspect-ratio: 1.94; }
+  .cinex-hero-still figcaption { font-size: 10px; }
+  .cinex-program .hero h1 { font-size: clamp(34px, 9.8vw, 61px); letter-spacing: -.065em; }
+  .cinex-program .cinex-premiere { margin-bottom: 12px; }
+  .cinex-program .cinex-hero-synopsis { margin-top: 12px; }
+  .cinex-program .hero .actions { margin-top: 16px; gap: 7px; }
+  .cinex-ticket.btn.primary, .cinex-program .cinex-hero-library { padding-inline: 10px; }
+  .cinex-program .feature-cinema-top { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .cinex-program .feature-film-count { padding-bottom: 0; }
+  .cinex-program .feature-toolbar { gap: 6px; }
+  .feature-search-field { flex-basis: 100%; }
+  .cinex-program .feature-film-actions .btn svg { flex: none; }
+}
+@media(max-width: 355px) {
+  .cinex-masthead .nav button, .cinex-masthead .nav a.watch-free-nav { padding-inline: 2px; }
+  .cinex-program .feature-film-grid { gap: 12px 8px; }
+  .cinex-program .feature-film-actions { gap: 4px; }
+  .cinex-program .feature-film-actions .btn { gap: 3px; }
+  .cinex-program .feature-film-actions .btn svg { width: 11px; }
+}
+
+/* Projector glass: two utility surfaces, not a blur layer over every card. */
+.cinex-masthead {
+  background: #1e212d;
+  border-bottom-color: #ffffff26;
+  box-shadow: inset 0 1px #ffffff10, 0 8px 25px #090b1640;
+}
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  @media (min-width: 681px) {
+    .cinex-masthead {
+      background: rgb(26 29 43 / 86%);
+      -webkit-backdrop-filter: blur(12px) saturate(115%);
+      backdrop-filter: blur(12px) saturate(115%);
+    }
+  }
+}
+.cinex-program .feature-toolbar {
+  background: linear-gradient(130deg, #ffffff0a, #ffffff03 64%), #1a1d29;
+  border: 1px solid #464956;
+  border-radius: 10px;
+  box-shadow: inset 0 1px #ffffff09;
+  padding: 8px clamp(8px, 1.35vw, 18px);
+}
+.cinex-program .feature-search { background: #161925; }
+.cinex-program .feature-filter.active,
+.cinex-program .feature-save[aria-pressed="true"] { background: #302a37; }
+
+/* Warm light around the still. Text and controls are never transformed. */
+.cinex-program .hero {
+  background: radial-gradient(ellipse at 77% 30%, #272538 0, transparent 61%), var(--cinex-stage);
+}
+.cinex-hero-still {
+  border: 1px solid #5b5666;
+  border-radius: 9px;
+  background: #151724;
+  box-shadow: inset 0 1px #fff2, 0 16px 35px #0a0c1666;
+}
+.cinex-still-window {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  isolation: isolate;
+  background: #262c40;
+}
+.cinex-still-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffffff24;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.cinex-hero-still figcaption { padding: 10px 5px 3px; }
+.cinex-program .cinex-premiere { letter-spacing: .13em; text-transform: uppercase; }
+.cinex-program .cinex-ticket.btn.primary { transition: background-color 150ms ease-out; }
+.cinex-program .cinex-ticket.btn.primary:hover { background: #f9dcc4; }
+.cinex-program .cinex-ticket.btn.primary:active { background: #e7b596; }
+.cinex-program .cinex-hero-library { transition: background-color 150ms ease-out, border-color 150ms ease-out; }
+.cinex-program .cinex-hero-library:hover { background: #252839; border-color: #85818d; }
+.cinex-masthead :is(a, button):focus-visible,
+.cinex-program :is(a, button, input, select):focus-visible {
+  outline: 2px solid #ffe2c3;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 681px) {
+  .cinex-still-window .hero-bg {
+    transform: translate3d(var(--still-x, 0px), var(--still-y, 0px), 0) scale(1.055);
+    transition: transform 190ms cubic-bezier(.2, .75, .3, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cinex-program :is(.cinex-ticket.btn.primary, .cinex-hero-library) { transition: none; }
+}
+@media (max-width: 680px) {
+  .cinex-hero-still { box-shadow: inset 0 1px #ffffff12, 0 6px 16px #0a0c1650; }
+}

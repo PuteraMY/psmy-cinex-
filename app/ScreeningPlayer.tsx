@@ -3,14 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { OpenMovie } from './openMovies';
 
-// This film is CC BY 3.0 (Blender Foundation). Prefer a working MP4 mirror;
-// retain a WebM fallback and Blender's original source if hosts change.
-const SOURCES = [
-  {
-    label: '720p mirror',
-    url: 'https://uploads.video-commander.com/sample/BigBuckBunny.mp4',
-    type: 'video/mp4',
-  },
+// Historic Big Buck Bunny fallbacks supplement Blender’s publisher-hosted MP4.
+const BUNNY_FALLBACKS = [
   {
     label: 'Wikimedia Commons',
     url: 'https://upload.wikimedia.org/wikipedia/commons/3/37/Big_Buck_Bunny_with_VTT_acid_test.webm',
@@ -23,8 +17,7 @@ const SOURCES = [
   },
 ] as const;
 
-const ORIGINAL_VIDEO = SOURCES[2].url;
-const OFFICIAL_FILM = 'https://www.youtube.com/watch?v=aqz-KE-bpKQ';
+const BUNNY_ORIGINAL_VIDEO = BUNNY_FALLBACKS[1].url;
 
 type PlayerStatus = 'loading' | 'ready' | 'buffering' | 'playing' | 'paused' | 'error';
 
@@ -56,7 +49,11 @@ export default function ScreeningPlayer({ film }: { film: OpenMovie }) {
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(Number.NaN);
 
-  const source = SOURCES[sourceIndex];
+  const sources = [
+    { label: 'Blender · 480p', url: film.directMp4, type: 'video/mp4' },
+    ...(film.id === 'big-buck-bunny' ? BUNNY_FALLBACKS : []),
+  ];
+  const source = sources[sourceIndex];
 
   const fail = () => {
     setPlaying(false);
@@ -90,7 +87,7 @@ export default function ScreeningPlayer({ film }: { film: OpenMovie }) {
   };
 
   const retry = () => reload(sourceIndex);
-  const nextSource = () => reload((sourceIndex + 1) % SOURCES.length);
+  const nextSource = () => reload((sourceIndex + 1) % sources.length);
   const openDirectPlayer = () => { reload(0); setOfficialMode(false); };
   const openOfficialPlayer = () => { videoRef.current?.pause(); setPlaying(false); setPlayRequested(false); setOfficialMode(true); };
 
@@ -138,7 +135,7 @@ export default function ScreeningPlayer({ film }: { film: OpenMovie }) {
           controls
           playsInline
           preload="metadata"
-          aria-label="Big Buck Bunny film player"
+          aria-label={film.title + ' film player'}
           onError={fail}
           onLoadedMetadata={updateTime}
           onLoadedData={() => { if (!failed) setStatus('ready'); }}
@@ -172,7 +169,7 @@ export default function ScreeningPlayer({ film }: { film: OpenMovie }) {
       {officialMode ? (
         <>
           <div className="screening-controls">
-            {film.id === "big-buck-bunny" && <button type="button" className="btn" onClick={openDirectPlayer}>USE DIRECT PLAYER</button>}
+            <button type="button" className="btn" onClick={openDirectPlayer}>USE DIRECT PLAYER</button>
             <a className="btn" href={film.officialPage} target="_blank" rel="noopener noreferrer">OPEN ON BLENDER</a>
             <span>Watch the entire licensed film using Blender’s player controls.</span>
           </div>
@@ -193,9 +190,10 @@ export default function ScreeningPlayer({ film }: { film: OpenMovie }) {
         >
           {playing ? 'PAUSE FILM' : playRequested ? 'LOADING FILM…' : 'PLAY FILM'}
         </button>
-        <button type="button" className="btn" onClick={nextSource}>
+        {sources.length > 1 && <button type="button" className="btn" onClick={nextSource}>
           SWITCH VIDEO SOURCE
-        </button>
+        </button>}
+        <button type="button" className="btn" onClick={openOfficialPlayer}>BLENDER PLAYER</button>
         <span>Native player controls support seeking, volume and fullscreen.</span>
       </div>
       <div className="screening-status">
@@ -210,10 +208,10 @@ export default function ScreeningPlayer({ film }: { film: OpenMovie }) {
           <p>The film could not load from the video host. Try another source or watch the official release.</p>
           <div className="actions">
             <button type="button" className="btn primary" onClick={openOfficialPlayer}>WATCH IN BLENDER PLAYER</button>
-            <button type="button" className="btn" onClick={nextSource}>TRY ANOTHER SOURCE</button>
+            {sources.length > 1 && <button type="button" className="btn" onClick={nextSource}>TRY ANOTHER SOURCE</button>}
             <button type="button" className="btn" onClick={retry}>RETRY PLAYBACK</button>
-            <a className="btn" href={OFFICIAL_FILM} target="_blank" rel="noopener noreferrer">WATCH OFFICIAL FILM</a>
-            <a className="btn" href={ORIGINAL_VIDEO} target="_blank" rel="noopener noreferrer">OPEN ORIGINAL VIDEO</a>
+            <a className="btn" href={film.officialPage} target="_blank" rel="noopener noreferrer">WATCH OFFICIAL FILM</a>
+            <a className="btn" href={film.id === 'big-buck-bunny' ? BUNNY_ORIGINAL_VIDEO : film.directMp4} target="_blank" rel="noopener noreferrer">OPEN ORIGINAL VIDEO</a>
           </div>
         </div>
       )}

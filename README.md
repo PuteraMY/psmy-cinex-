@@ -1,40 +1,56 @@
-# CINEX — Beyond the Screen ✳
+# CINEX by PSMY
 
-A premium cinematic discovery experience. **Developed by PSMY**.
+CINEX is an independent film catalogue and viewing lobby. This branch contains
+the Next.js 2.0 release candidate. The
+[public CINEX site](https://psmy-cinex.vercel.app/) may still serve the prior
+release until the new candidate is approved and promoted.
 
-**Live:** https://psmy-cinex.vercel.app/
+## Three viewing experiences
 
-## Stack
-Vue 3 (Composition API), Vite, semantic HTML5, responsive CSS, JavaScript, localStorage, Vercel.
+- **Full films:** four independent/open-license selections in CINEX’s HTML5
+  player. The video comes directly from its licensed provider. CINEX never
+  proxies or stores film files.
+- **English picks:** features and shorts open at the actual publisher or
+  licensed service. They're not counted as CINEX-hosted streams. Availability
+  and ads may vary by region and provider.
+- **Blender open shorts:** original Blender-hosted films with credit and
+  alternate player options. **Explore titles** is a separate discovery catalogue,
+  using TVMaze, Jikan, and Studio Ghibli metadata; discovery results are not
+  free streams.
 
-## Three public APIs
-- **TVMaze** — TV shows, ratings, genres, official listing links: https://www.tvmaze.com/api
-- **Jikan** — anime charts, metadata, official trailers when available: https://docs.api.jikan.moe/
-- **Studio Ghibli API** — film descriptions, artwork, directors: https://ghibliapi.vercel.app/
+The lobby includes responsive shelves, search and filters, browser-local
+watchlists, a keyboard-accessible theater, and optional desktop-only parallax
+that respects reduced-motion preferences. See [artwork and source credits](public/stills/CREDITS.md).
 
-## Features
-- Premium responsive **Crimson Sunset** interface
-- TV, anime, Studio Ghibli films, and personal saved list
-- Search by title, description, and genre
-- Genre filter, sort by rating/newest/name, progressive load-more
-- Detailed information dialogs with official trailer playback where supplied
-- Saved favorites persisted in browser localStorage
-- Skeleton loading, empty states, error states, retry
-- Keyboard-accessible controls and Escape to close dialogs
+## Develop and verify
 
-## Develop
-```bash
-npm install
+Use Node.js 22 or newer.
+
+```sh
+npm ci --ignore-scripts
 npm run dev
-npm run build
-npm run preview
 ```
 
-## Academic submission
-This project is a Movie/TV Show Explorer. Verify the theme slot and unique API selection with your lecturer. The final submission also needs a report PDF, source ZIP, deployment URL, and a 5–10 minute demo video.
+Production-equivalent verification:
 
-## Content rights
-This is a discovery application, **not a service for streaming full copyrighted movies or episodes**. Videos are embedded only when the metadata provider supplies an official trailer URL. Third-party images, descriptions, and other media remain subject to their respective owners' terms.
+```sh
+npm run build
+npm run typecheck
+npm audit --omit=dev --audit-level=high
+npx playwright install chromium --only-shell
+CINEX_PRODUCTION=1 npm test
+```
 
-## License
-MIT for original project code; third-party media is excluded.
+The deterministic browser suite covers routing, filters, keyboard behavior,
+responsive layouts and error recovery. It does not certify external playback.
+Run a separate real-stream probe alongside `npm run start`:
+
+```sh
+node scripts/verify-remote-streams.cjs
+```
+
+The probe verifies each full film advances past two seconds with decoded video
+frames and a plausible full runtime, in desktop Chromium and Pixel 7
+emulation. It reports each result and fails on any missing stream. It does not
+replace a physical Android/Safari test or certify that every external-provider
+title plays in a particular country. See [release checklist](RELEASE.md).

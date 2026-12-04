@@ -1,0 +1,433 @@
+/* CINEX's viewing lobby: a single film still, then the two playable shelves. */
+.cinex-streaming .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #151721;
+  border-bottom: 0;
+}
+.cinex-streaming .cinex-hero-shell {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(480px, 43vw, 680px);
+  padding-block: 90px clamp(62px, 7vw, 108px);
+}
+.cinex-streaming .hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 640px);
+}
+.cinex-streaming .hero h1 {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: clamp(54px, 6.05vw, 99px);
+  font-weight: 900;
+  letter-spacing: -.073em;
+  line-height: .91;
+  text-wrap: balance;
+}
+.cinex-streaming .cinex-premiere {
+  border: 0;
+  padding: 0;
+  margin-bottom: 14px;
+  color: #f3d9bd;
+}
+.cinex-streaming .cinex-hero-synopsis { max-width: 40ch; color: #ede9e5; }
+.cinex-streaming .cinex-hero-meta { color: #e0d9d3; }
+.cinex-streaming .cinex-hero-meta li + li { border-color: #938884; }
+.cinex-streaming .cinex-hero-library {
+  background: #20232ddc;
+  border-color: #b3a99d80;
+}
+.cinex-streaming .cinex-hero-still {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #191a25;
+}
+.cinex-streaming .cinex-still-window {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse at 80% 18%, #393044, #171920 64%);
+}
+.cinex-streaming .cinex-still-window .hero-bg {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  background-size: cover;
+  background-color: transparent;
+  background-position: 59% 46%;
+}
+.cinex-streaming .cinex-still-window::after {
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(0deg, var(--cinex-ink) 0%, #11131dd4 9%, #11131d25 41%, transparent 65%),
+    linear-gradient(90deg, #0b0c12 0%, #101019ef 22%, #11131db8 39%, #11131d20 67%, transparent 91%);
+}
+.cinex-streaming .cinex-hero-still figcaption {
+  position: absolute;
+  right: clamp(28px, 5.5vw, 86px);
+  bottom: 32px;
+  color: #e6dfd8;
+  gap: 0 12px;
+  padding: 0;
+  font-size: 11px;
+}
+.cinex-streaming .cinex-hero-still figcaption span:first-child { display: none; }
+.cinex-streaming .screening { padding-top: clamp(16px, 3vw, 34px); }
+.cinex-streaming .feature-cinema-top { margin-bottom: 14px; }
+.cinex-streaming .feature-cinema-top h2,
+.cinex-streaming .open-movies-heading h2 {
+  font: 800 clamp(24px, 3vw, 43px)/1.04 'DM Sans', system-ui, sans-serif;
+  letter-spacing: -.047em;
+  margin: 0 0 6px;
+  color: var(--cinex-paper);
+}
+.cinex-streaming .open-movies-heading p { color: var(--cinex-muted); }
+.cinex-shelf-meta { display: flex; gap: 12px; align-items: center; }
+.cinex-rail-controls {
+  display: flex;
+  flex: none;
+  gap: 5px;
+}
+.cinex-rail-controls[hidden] { display: none; }
+.cinex-rail-controls button {
+  background: #252835;
+  border: 1px solid #646675;
+  border-radius: 50%;
+  color: var(--cinex-paper);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  padding: 0;
+  place-items: center;
+  cursor: pointer;
+}
+.cinex-rail-controls button[aria-disabled="true"] { opacity: .42; cursor: default; }
+.cinex-streaming .cinex-rail {
+  display: flex;
+  --rail-card: calc((100% - 3 * var(--rail-gap)) / 4);
+  gap: var(--rail-gap);
+  --rail-gap: clamp(11px, 1.3vw, 21px);
+  padding: 4px 4px 11px;
+  margin-inline: -4px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #626274 #20222d;
+  overscroll-behavior-inline: contain;
+  align-items: stretch;
+}
+.cinex-streaming .cinex-rail > * { flex: 0 0 var(--rail-card); min-width: 0; scroll-snap-align: start; }
+.cinex-streaming .feature-film-card {
+  border: 1px solid #3e4051;
+  border-radius: 8px;
+  background: #1a1d2a;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cinex-streaming .feature-film-body { padding: 11px 12px 12px; flex: 1; }
+.cinex-streaming .feature-film-actions { margin-top: auto; padding-top: 4px; }
+.cinex-streaming .feature-film-image { border-radius: 7px 7px 0 0; }
+.cinex-streaming .feature-film-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cinex-streaming .feature-film-actions .btn { font-size: 12px; font-weight: 800; }
+.cinex-streaming .feature-film-actions .feature-save { width: 44px; flex: none; }
+.cinex-streaming .cinex-open-shorts { margin-top: 28px; padding-top: 24px; }
+.cinex-streaming .cinex-open-shorts .open-movies-library { margin-top: 0; }
+.cinex-streaming .open-movies-list { --rail-card: calc((100% - 4 * var(--rail-gap)) / 5.15); }
+.cinex-streaming .open-movie-choice {
+  border: 1px solid #484b5a;
+  border-radius: 8px;
+  background: #1b1e2c;
+  color: var(--cinex-paper);
+}
+.cinex-streaming .open-movie-choice:hover,
+.cinex-streaming .open-movie-choice.selected { border-color: var(--cinex-ticket); }
+.cinex-streaming .open-movie-artwork { display: block; position: relative; background: #282c42; }
+.cinex-streaming .open-movie-artwork img { visibility: hidden; }
+.cinex-streaming .open-movie-artwork img[data-ready="true"] { visibility: visible; }
+.cinex-short-fallback {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-content: center;
+  padding: 10px;
+  font-weight: 750;
+  line-height: 1.1;
+  text-align: center;
+}
+.open-movie-artwork img[data-ready="true"] + .cinex-short-fallback { visibility: hidden; }
+.cinex-streaming .cinex-shorts-toggle {
+  width: auto;
+  min-height: 44px;
+  margin-top: 11px;
+  padding: 8px 12px;
+  gap: 9px;
+  font-size: 12px;
+}
+.cinex-streaming .open-movie-current { scroll-margin-top: 84px; }
+@media (max-width: 1050px) {
+  .cinex-streaming .feature-film-grid { --rail-card: calc((100% - 2 * var(--rail-gap)) / 3.15); }
+  .cinex-streaming .open-movies-list { --rail-card: calc((100% - 2 * var(--rail-gap)) / 3.4); }
+}
+@media (max-width: 680px) {
+  .cinex-streaming .cinex-hero-shell {
+    min-height: clamp(485px, 70svh, 595px);
+    padding-block: 133px 39px;
+  }
+  .cinex-streaming .hero h1 { font-size: clamp(39px, 11vw, 65px); line-height: .91; }
+  .cinex-streaming .cinex-hero-synopsis { margin-top: 12px; }
+  .cinex-streaming .cinex-still-window .hero-bg {
+    background-size: auto 79%;
+    background-repeat: no-repeat;
+    background-position: 70% top;
+  }
+  .cinex-streaming .cinex-still-window::after {
+    background: linear-gradient(0deg, var(--cinex-ink) 1%, #11131df7 27%, #11131dd9 48%, #11131d56 66%, #11131d0f 84%);
+  }
+  .cinex-streaming .cinex-hero-still figcaption { display: none; }
+  .cinex-streaming .feature-cinema-top { align-items: flex-start; }
+  .cinex-streaming .cinex-shelf-meta { width: 100%; justify-content: space-between; }
+  .cinex-streaming .feature-toolbar { margin-bottom: 12px; }
+  .cinex-streaming .feature-film-grid { --rail-card: 45%; }
+  .cinex-streaming .open-movies-list { --rail-card: 44%; }
+  .cinex-streaming .feature-film-description { display: none; }
+  .cinex-streaming .feature-film-body { padding: 9px 8px 9px; }
+}
+@media (max-width: 360px) {
+  .cinex-streaming .feature-film-grid { --rail-card: 58%; }
+  .cinex-streaming .open-movies-list { --rail-card: 56%; }
+}
+.cinex-art-credit { display: inline-block; padding: 10px 0; color: var(--cinex-muted); font-size: 12px; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .cinex-streaming .open-movie-choice { transition: none; }
+  .cinex-streaming .open-movie-choice:hover { transform: none; }
+}
+
+.cinex-masthead .nav a.english-picks-nav {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 4px;
+  color: var(--cinex-muted);
+  white-space: nowrap;
+  font-size: 12px;
+  text-decoration: none;
+}
+.cinex-masthead .nav a.english-picks-nav:hover { color: var(--cinex-paper); }
+.cinex-english {
+  margin-top: clamp(30px, 4vw, 55px);
+  padding-top: clamp(20px, 3vw, 36px);
+  border-top: 1px solid var(--cinex-line);
+  scroll-margin-top: 92px;
+}
+.cinex-english-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.cinex-english-heading h2 {
+  margin: 0 0 6px;
+  color: var(--cinex-paper);
+  font: 800 clamp(24px, 3vw, 43px)/1.04 'DM Sans', system-ui, sans-serif;
+  letter-spacing: -.047em;
+}
+.cinex-english-heading p, .cinex-english-note {
+  margin: 0;
+  color: var(--cinex-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.cinex-streaming .cinex-english-rail { --rail-card: clamp(230px, 24%, 330px); }
+.cinex-english-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #1a1d2a;
+  border: 1px solid #414454;
+  border-radius: 8px;
+}
+.cinex-english-art {
+  position: relative;
+  aspect-ratio: 1.64;
+  background: #252a42;
+}
+.cinex-english-art::after {
+  content: "";
+  position: absolute;
+  inset: 36% 0 0;
+  background: linear-gradient(0deg, #0a0b17cf, transparent);
+  pointer-events: none;
+}
+.cinex-english-art img, .cinex-english-art-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cinex-english-art img { object-fit: cover; visibility: hidden; }
+.cinex-english-art[data-fit="contain"] img { object-fit: contain; background: #151522; }
+.cinex-english-art img[data-ready="true"] { visibility: visible; }
+.cinex-english-art:has(img[data-ready="true"]) .cinex-english-art-fallback { visibility: hidden; }
+.cinex-english-art-fallback {
+  display: grid;
+  place-content: center;
+  padding: 12px;
+  text-align: center;
+  font: 700 21px/1.06 Georgia, serif;
+  color: var(--cinex-paper);
+}
+.cinex-english-format {
+  position: absolute;
+  z-index: 1;
+  bottom: 8px;
+  left: 8px;
+  padding: 3px 7px;
+  color: #f8f1e9;
+  background: #11131eea;
+  border: 1px solid #ffffff35;
+  border-radius: 4px;
+  font-size: 11px;
+}
+.cinex-english-summary { display: flex; flex: 1; flex-direction: column; gap: 7px; padding: 11px 12px 10px; }
+.cinex-english-summary h3 { margin: 0; font: 750 20px/1.13 'DM Sans', system-ui, sans-serif; color: var(--cinex-paper); }
+.cinex-english-meta { margin: 0; color: var(--cinex-ticket); font-size: 11px; }
+.cinex-english-synopsis { margin: 0 0 3px; color: var(--cinex-muted); font-size: 12px; line-height: 1.43; }
+.cinex-english-watch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: auto;
+  color: var(--cinex-paper);
+  border-top: 1px solid #414454;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 750;
+}
+.cinex-english-watch:hover { color: var(--cinex-ticket); }
+.cinex-english-note { margin-top: 8px; font-size: 11px; }
+@media (max-width: 680px) {
+  .cinex-streaming .cinex-english-rail { --rail-card: 55%; }
+  .cinex-english-heading { align-items: start; }
+  .cinex-english-summary { padding-inline: 9px; }
+  .cinex-english-synopsis { display: none; }
+  .cinex-masthead .nav a.english-picks-nav { padding-inline: 2px; }
+}
+@media (max-width: 355px) {
+  .cinex-streaming .cinex-english-rail { --rail-card: 58%; }
+  .cinex-masthead .nav { gap: 5px; }
+  .cinex-masthead .nav a.english-picks-nav { font-size: 11px; }
+}
+
+/* Larger collections keep the same quiet tool surfaces as the main shelf. */
+.cinex-english-tools { display: flex; align-items: center; gap: 8px; }
+.cinex-english-view,
+.cinex-english-formats button,
+.cinex-english-genre select {
+  min-height: 44px;
+  padding: 7px 11px;
+  border-radius: 5px;
+  background: #242735;
+  color: var(--cinex-paper);
+  border: 1px solid #555866;
+  font-size: 12px;
+  font-weight: 700;
+}
+.cinex-english-view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 6px;
+  white-space: nowrap;
+}
+.cinex-english-view[aria-pressed="true"],
+.cinex-english-formats [aria-pressed="true"] {
+  background: #382e38;
+  color: var(--cinex-ticket);
+  border-color: #8e746a;
+}
+.cinex-english-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 13px;
+  padding: 8px;
+  background: #1a1d29;
+  border: 1px solid #464956;
+  border-radius: 8px;
+}
+.cinex-english-search {
+  flex: 1 1 180px;
+  min-width: 0;
+  position: relative;
+}
+.cinex-english-search svg {
+  position: absolute;
+  inset: 14px auto auto 12px;
+  color: var(--cinex-muted);
+  pointer-events: none;
+}
+.cinex-english-search input {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 10px 7px 36px;
+  border: 1px solid #555866;
+  border-radius: 5px;
+  background: #161925;
+  color: var(--cinex-paper);
+  font-size: 14px;
+}
+.cinex-english-search input::placeholder { color: var(--cinex-muted); }
+.cinex-english-formats { display: flex; flex-wrap: wrap; gap: 5px; }
+.cinex-english-result {
+  color: var(--cinex-muted);
+  margin: 0;
+  padding-inline: 5px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.cinex-english-expanded {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(11px, 1.3vw, 21px);
+}
+.cinex-english-empty {
+  text-align: center;
+  padding: 30px 12px;
+  border: 1px dashed #686a78;
+  border-radius: 8px;
+  color: var(--cinex-muted);
+}
+@media (max-width: 1000px) {
+  .cinex-english-expanded { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .cinex-english-heading { flex-wrap: wrap; gap: 8px; }
+  .cinex-english-tools { width: 100%; justify-content: space-between; }
+  .cinex-english-search { flex-basis: 100%; }
+  .cinex-english-expanded { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cinex-english-expanded .cinex-english-summary h3 { font-size: 16px; overflow-wrap: anywhere; }
+}
+@media (max-width: 355px) {
+  .cinex-english-formats button, .cinex-english-genre select { padding-inline: 8px; }
+}

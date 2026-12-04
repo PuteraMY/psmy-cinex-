@@ -10,6 +10,8 @@ const formatTime = (seconds: number) => {
   const s = Math.floor(seconds % 60);
   return m + ':' + String(s).padStart(2, '0');
 };
+const SOURCE_TIMEOUT_MS = 15_000;
+
 type PlayerState = 'loading' | 'ready' | 'playing' | 'paused' | 'buffering' | 'ended' | 'unavailable';
 
 export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
@@ -21,6 +23,21 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
   const [playing, setPlaying] = useState(false);
   const [savedPosition, setSavedPosition] = useState(0);
   const [fullScreen, setFullScreen] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+
+  // Some CDNs leave the browser waiting indefinitely rather than firing error.
+  // A bounded attempt exposes the original source and permits a clean retry.
+  useEffect(() => {
+    if (!film.nativeSource || (state !== 'loading' && state !== 'buffering')) return;
+    const element = video.current;
+    const timer = window.setTimeout(() => {
+      if (!element || video.current !== element) return;
+      setState('unavailable');
+      setPlaying(false);
+      element.pause();
+    }, SOURCE_TIMEOUT_MS);
+    return () => window.clearTimeout(timer);
+  }, [film.nativeSource, state, retryCount]);
 
   useEffect(() => {
     try {
@@ -47,7 +64,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
     const element = video.current;
     if (!element) return;
     setLength(Number.isFinite(element.duration) ? element.duration : 0);
-    setState('ready');
+    setState(current => current === 'loading' ? 'ready' : current);
   };
 
   const resume = async () => {
@@ -57,6 +74,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
         Number.isFinite(element.duration) && savedPosition < element.duration - 8) {
       try { element.currentTime = savedPosition; } catch { /* Source may disallow seeking. */ }
     }
+    setState('buffering');
     try {
       await element.play();
       // The browser's "playing" event confirms playback; play() alone does not.
@@ -67,6 +85,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
     const element = video.current;
     if (!element) return;
     if (!element.paused) { element.pause(); return; }
+    setState('buffering');
     try { await element.play(); }
     catch { setState('unavailable'); setPlaying(false); }
   };
@@ -87,20 +106,12 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
 
   if (!film.nativeSource) {
     return (
-      <div className="cinex-native-player">
-        <div className="cinex-native-caption">
-          <span>Provider player</span>
-          <span>This title has no verified direct HTML5 source yet</span>
-        </div>
-        <div className="feature-iframe-wrap">
-          <iframe key={film.id}
-            title={'Full movie player: ' + film.title}
-            src={film.embedUrl + '?rel=0'}
-            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-            allowFullScreen loading="eager" referrerPolicy="strict-origin-when-cross-origin"
-          />
-        </div>
-        <p className="fine cinex-provider-note">The original video provider controls this player. CINEX will not hide or replace the provider's branding.</p>
+      <div className="cinex-native-player cinex-provider-only" role="status">
+        <p>This film is available through the original provider only. No CINEX-hosted stream
+          or independent player has been verified for this title.</p>
+        <a className="btn" href={film.sourceUrl} target="_blank" rel="noopener noreferrer">
+          WATCH AT ORIGINAL PROVIDER
+        </a>
       </div>
     );
   }
@@ -113,7 +124,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
       </div>
       <div className="cinex-native-viewport" ref={container}>
         <video
-          key={film.id}
+          key={`${film.id}-${retryCount}`}
           ref={video}
           aria-label={'CINEX full movie player: ' + film.title}
           controls
@@ -122,9 +133,22 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
           onLoadedMetadata={onMetadata}
           onTimeUpdate={updatePosition}
           onDurationChange={onMetadata}
-          onPlaying={() => { setState('playing'); setPlaying(true); }}
+          onPlay={() => setState('buffering')}
+          onPlaying={event => {
+            // A browser may decode the audio track but not the video codec.
+            // Do not claim the movie plays when there is no video track.
+            const element = event.currentTarget;
+            if (element.videoWidth === 0) {
+              setState('unavailable');
+              setPlaying(false);
+              element.pause();
+              return;
+            }
+            setState('playing');
+            setPlaying(true);
+          }}
           onPause={() => { setState(current => current === 'unavailable' ? current : 'paused'); setPlaying(false); updatePosition(); }}
-          onWaiting={() => setState('buffering')}
+          onWaiting={() => setState(current => current === 'unavailable' ? current : 'buffering')}
           onEnded={() => {
             setState('ended'); setPlaying(false);
             setSavedPosition(0);
@@ -132,12 +156,14 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
           }}
           onError={() => { setState('unavailable'); setPlaying(false); }}
         >
-          <source src={film.nativeSource.url} type={film.nativeSource.type} />
+          <source src={film.nativeSource.url} type={film.nativeSource.type}
+            onError={() => { setState('unavailable'); setPlaying(false); }} />
           Your browser does not support this video format.
         </video>
       </div>
       <div className="cinex-native-controls">
         <button type="button" className="btn primary" onClick={toggle}
+          disabled={state === 'buffering' && !playing}
           aria-label={playing ? 'Pause full movie' : 'Play full movie in CINEX'}>
           {playing ? 'PAUSE' : 'PLAY'}
         </button>
@@ -162,7 +188,14 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
         <div className="cinex-native-error" role="alert">
           <p>This movie could not load in the CINEX player. It may be blocked by the video host or unsupported in this browser.</p>
           <div className="actions">
-            <a className="btn primary" target="_blank" rel="noopener noreferrer"
+            <button type="button" className="btn primary" onClick={() => {
+              setPlaying(false);
+              setState('loading');
+              setElapsed(0);
+              setLength(0);
+              setRetryCount(count => count + 1);
+            }}>RETRY IN CINEX</button>
+            <a className="btn" target="_blank" rel="noopener noreferrer"
               href={film.alternateSource || film.sourceUrl}>OPEN LICENSED SOURCE</a>
             <a className="btn" target="_blank" rel="noopener noreferrer"
               href={film.filmSite}>FILMMAKER WEBSITE</a>
