@@ -3,6 +3,7 @@ import {useEffect,useMemo,useState} from 'react';
 import {ArrowUpRight,Heart,Play,X,ChevronDown} from 'lucide-react';
 import {useDialogFocus} from './useDialogFocus';
 import OpenMovieLibrary from './OpenMovieLibrary';
+import HeroStill from './HeroStill';
 import FeatureFilmLibrary from './FeatureFilmLibrary';
 import { FEATURE_FILMS, formatFeatureRuntime } from './featureFilms';
 type Movie={key:string;title:string;description:string;image:string;backdrop:string;genres:string[];rating:number;year:string;kind:string;trailer:string;link:string};
@@ -58,10 +59,7 @@ return <>
           <a className="btn cinex-hero-library" href="#screening">Browse full films <ChevronDown size={17} aria-hidden="true"/></a>
         </div>
       </div>
-      <figure className="cinex-hero-still">
-        <div className="hero-bg" style={{backgroundImage:'url("'+heroFilm.image+'")'}} aria-hidden="true"/>
-        <figcaption><span>Sita Sings the Blues</span><span>A film by Nina Paley</span></figcaption>
-      </figure>
+      <HeroStill image={heroFilm.image} title={heroFilm.title} credit="A film by Nina Paley" />
     </div>
   </section>
   <section className="screening" id="screening">

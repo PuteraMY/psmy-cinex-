@@ -209,3 +209,79 @@ body { background: var(--cinex-ink); }
   .cinex-program .feature-film-actions .btn { gap: 3px; }
   .cinex-program .feature-film-actions .btn svg { width: 11px; }
 }
+
+/* Projector glass: two utility surfaces, not a blur layer over every card. */
+.cinex-masthead {
+  background: #1e212d;
+  border-bottom-color: #ffffff26;
+  box-shadow: inset 0 1px #ffffff10, 0 8px 25px #090b1640;
+}
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  .cinex-masthead {
+    background: rgb(26 29 43 / 86%);
+    -webkit-backdrop-filter: blur(12px) saturate(115%);
+    backdrop-filter: blur(12px) saturate(115%);
+  }
+}
+.cinex-program .feature-toolbar {
+  background: linear-gradient(130deg, #ffffff0a, #ffffff03 64%), #1a1d29;
+  border: 1px solid #464956;
+  border-radius: 10px;
+  box-shadow: inset 0 1px #ffffff09;
+  padding: 8px clamp(8px, 1.35vw, 18px);
+}
+.cinex-program .feature-search { background: #161925; }
+.cinex-program .feature-filter.active,
+.cinex-program .feature-save[aria-pressed="true"] { background: #302a37; }
+
+/* Warm light around the still. Text and controls are never transformed. */
+.cinex-program .hero {
+  background: radial-gradient(ellipse at 77% 30%, #272538 0, transparent 61%), var(--cinex-stage);
+}
+.cinex-hero-still {
+  border: 1px solid #5b5666;
+  border-radius: 9px;
+  background: #151724;
+  box-shadow: inset 0 1px #fff2, 0 16px 35px #0a0c1666;
+}
+.cinex-still-window {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  isolation: isolate;
+  background: #262c40;
+}
+.cinex-still-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffffff24;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.cinex-hero-still figcaption { padding: 10px 5px 3px; }
+.cinex-program .cinex-premiere { letter-spacing: .13em; text-transform: uppercase; }
+.cinex-program .cinex-ticket.btn.primary { transition: background-color 150ms ease-out; }
+.cinex-program .cinex-ticket.btn.primary:hover { background: #f9dcc4; }
+.cinex-program .cinex-ticket.btn.primary:active { background: #e7b596; }
+.cinex-program .cinex-hero-library { transition: background-color 150ms ease-out, border-color 150ms ease-out; }
+.cinex-program .cinex-hero-library:hover { background: #252839; border-color: #85818d; }
+.cinex-masthead :is(a, button):focus-visible,
+.cinex-program :is(a, button, input, select):focus-visible {
+  outline: 2px solid #ffe2c3;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 681px) {
+  .cinex-still-window .hero-bg {
+    transform: translate3d(var(--still-x, 0px), var(--still-y, 0px), 0) scale(1.055);
+    transition: transform 190ms cubic-bezier(.2, .75, .3, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cinex-program :is(.cinex-ticket.btn.primary, .cinex-hero-library) { transition: none; }
+}
+@media (max-width: 680px) {
+  .cinex-masthead { backdrop-filter: none; -webkit-backdrop-filter: none; background: #1e212d; }
+  .cinex-hero-still { box-shadow: inset 0 1px #ffffff12, 0 6px 16px #0a0c1650; }
+}
