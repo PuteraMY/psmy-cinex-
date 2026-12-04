@@ -16,6 +16,7 @@ export type OpenMovie = {
   description: string;
   thumbnail: string;
   embedUrl: string;
+  directMp4: string;
   officialPage: string;
   license: string;
   licenseUrl: string;
@@ -35,6 +36,7 @@ export const OPEN_MOVIES: readonly OpenMovie[] = [
     genre: 'Comedy · Animation',
     description: 'A gentle giant turns the tables on a trio of troublesome woodland creatures.',
     thumbnail: root + '/lazy-static/thumbnails/bf1f3fb5-b119-4f9f-9930-8e20e892b898.jpg',
+    directMp4: root + '/object-storage/web_videos/bf1f3fb5-b119-4f9f-9930-8e20e892b898-480.mp4',
     embedUrl: root + '/videos/embed/pAQiVCgv2CsLg79KKXUoMw',
     officialPage: root + '/w/pAQiVCgv2CsLg79KKXUoMw',
     license: 'CC BY 3.0',
@@ -51,6 +53,7 @@ export const OPEN_MOVIES: readonly OpenMovie[] = [
     genre: 'Fantasy · Adventure',
     description: 'A young traveller crosses a beautiful, dangerous world in search of a lost friend.',
     thumbnail: root + '/lazy-static/thumbnails/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40.jpg',
+    directMp4: root + '/object-storage/web_videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-480.mp4',
     embedUrl: root + '/videos/embed/2PcJe5aZqozRvH7MJ8BTmC',
     officialPage: root + '/w/2PcJe5aZqozRvH7MJ8BTmC',
     license: 'CC BY 3.0',
@@ -67,6 +70,7 @@ export const OPEN_MOVIES: readonly OpenMovie[] = [
     genre: 'Sci-Fi · Live Action',
     description: 'A science-fiction rescue unfolds where human performance meets digital worlds.',
     thumbnail: root + '/lazy-static/thumbnails/8533ea43-4271-4a57-9694-e9d0b35e1aa1.jpg',
+    directMp4: root + '/object-storage/web_videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-480.mp4',
     embedUrl: root + '/videos/embed/hs1zJY8mdr3iH2JNmxpeGV',
     officialPage: root + '/w/hs1zJY8mdr3iH2JNmxpeGV',
     license: 'CC BY 3.0',
@@ -83,6 +87,7 @@ export const OPEN_MOVIES: readonly OpenMovie[] = [
     genre: 'Surreal · Animation',
     description: 'Two travellers make their way through a strange, mechanical dreamscape.',
     thumbnail: root + '/lazy-static/thumbnails/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5.jpg',
+    directMp4: root + '/object-storage/web_videos/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-480.mp4',
     embedUrl: root + '/videos/embed/rhMeBiBURa2KgsAfkC6kda',
     officialPage: root + '/w/rhMeBiBURa2KgsAfkC6kda',
     license: 'CC BY 2.5',
@@ -99,6 +104,7 @@ export const OPEN_MOVIES: readonly OpenMovie[] = [
     genre: 'Fantasy · Animation',
     description: 'A shepherd girl and her dog confront ancient spirits of a changing season.',
     thumbnail: root + '/lazy-static/thumbnails/3d95fb3d-c866-42c8-9db1-fe82f48ccb95.jpg',
+    directMp4: root + '/object-storage/web_videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-480.mp4',
     embedUrl: root + '/videos/embed/8B5QmoLSS3mWJ4fmZZu3Ye',
     officialPage: root + '/w/8B5QmoLSS3mWJ4fmZZu3Ye',
     license: 'CC BY 4.0',
@@ -115,6 +121,7 @@ export const OPEN_MOVIES: readonly OpenMovie[] = [
     genre: 'Comedy · Animation',
     description: 'A mischievous llama discovers that a simple obstacle can become a big problem.',
     thumbnail: root + '/lazy-static/thumbnails/23f3ef79-15dc-44c5-aa45-cf92e78a4509.jpg',
+    directMp4: root + '/object-storage/web_videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-480.mp4',
     embedUrl: root + '/videos/embed/5ruRYckTcQMTMQvyqMnVsr',
     officialPage: root + '/w/5ruRYckTcQMTMQvyqMnVsr',
     license: 'CC BY 3.0',

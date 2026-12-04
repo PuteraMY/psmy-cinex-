@@ -10,6 +10,8 @@ const formatTime = (seconds: number) => {
   const s = Math.floor(seconds % 60);
   return m + ':' + String(s).padStart(2, '0');
 };
+const SOURCE_TIMEOUT_MS = 15_000;
+
 type PlayerState = 'loading' | 'ready' | 'playing' | 'paused' | 'buffering' | 'ended' | 'unavailable';
 
 export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
@@ -22,6 +24,20 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
   const [savedPosition, setSavedPosition] = useState(0);
   const [fullScreen, setFullScreen] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
+
+  // Some CDNs leave the browser waiting indefinitely rather than firing error.
+  // A bounded attempt exposes the original source and permits a clean retry.
+  useEffect(() => {
+    if (!film.nativeSource || (state !== 'loading' && state !== 'buffering')) return;
+    const element = video.current;
+    const timer = window.setTimeout(() => {
+      if (!element || video.current !== element) return;
+      setState('unavailable');
+      setPlaying(false);
+      element.pause();
+    }, SOURCE_TIMEOUT_MS);
+    return () => window.clearTimeout(timer);
+  }, [film.nativeSource, state, retryCount]);
 
   useEffect(() => {
     try {
@@ -48,7 +64,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
     const element = video.current;
     if (!element) return;
     setLength(Number.isFinite(element.duration) ? element.duration : 0);
-    setState('ready');
+    setState(current => current === 'loading' ? 'ready' : current);
   };
 
   const resume = async () => {
@@ -58,6 +74,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
         Number.isFinite(element.duration) && savedPosition < element.duration - 8) {
       try { element.currentTime = savedPosition; } catch { /* Source may disallow seeking. */ }
     }
+    setState('buffering');
     try {
       await element.play();
       // The browser's "playing" event confirms playback; play() alone does not.
@@ -68,6 +85,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
     const element = video.current;
     if (!element) return;
     if (!element.paused) { element.pause(); return; }
+    setState('buffering');
     try { await element.play(); }
     catch { setState('unavailable'); setPlaying(false); }
   };
@@ -115,9 +133,10 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
           onLoadedMetadata={onMetadata}
           onTimeUpdate={updatePosition}
           onDurationChange={onMetadata}
+          onPlay={() => setState('buffering')}
           onPlaying={() => { setState('playing'); setPlaying(true); }}
           onPause={() => { setState(current => current === 'unavailable' ? current : 'paused'); setPlaying(false); updatePosition(); }}
-          onWaiting={() => setState('buffering')}
+          onWaiting={() => setState(current => current === 'unavailable' ? current : 'buffering')}
           onEnded={() => {
             setState('ended'); setPlaying(false);
             setSavedPosition(0);
@@ -132,6 +151,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
       </div>
       <div className="cinex-native-controls">
         <button type="button" className="btn primary" onClick={toggle}
+          disabled={state === 'buffering' && !playing}
           aria-label={playing ? 'Pause full movie' : 'Play full movie in CINEX'}>
           {playing ? 'PAUSE' : 'PLAY'}
         </button>
@@ -159,6 +179,8 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
             <button type="button" className="btn primary" onClick={() => {
               setPlaying(false);
               setState('loading');
+              setElapsed(0);
+              setLength(0);
               setRetryCount(count => count + 1);
             }}>RETRY IN CINEX</button>
             <a className="btn" target="_blank" rel="noopener noreferrer"

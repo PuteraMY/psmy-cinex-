@@ -191,14 +191,14 @@ test('screening room recovers when the browser rejects play', async ({ page }) =
 });
 
 
-test('screening selects an available MP4 mirror and exposes progress/source status', async ({ page }) => {
+test('screening selects the Blender-hosted MP4 and exposes progress/source status', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Explore 6 open shorts' }).click();
   await page.getByRole('button', { name: 'USE DIRECT PLAYER' }).click();
   await expect(page.locator('#screening video source')).toHaveAttribute(
-    'src', 'https://uploads.video-commander.com/sample/BigBuckBunny.mp4'
+    'src', 'https://video.blender.org/object-storage/web_videos/bf1f3fb5-b119-4f9f-9930-8e20e892b898-480.mp4'
   );
-  await expect(page.locator('#screening .screening-status')).toContainText('Source: 720p mirror');
+  await expect(page.locator('#screening .screening-status')).toContainText('Source: Blender · 480p');
   await expect(page.locator('#screening .screening-status')).toContainText('00:00');
 });
 
