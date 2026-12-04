@@ -46,7 +46,7 @@ return <>
   </nav>
   <span className="top-right">Curated by PSMY</span>
 </header>
-<main className="cinex-program">
+<main className="cinex-program cinex-streaming">
   <section className="hero" aria-labelledby="featured-title">
     <div className="shell cinex-hero-shell">
       <div className="hero-content">
@@ -59,22 +59,19 @@ return <>
           <a className="btn cinex-hero-library" href="#screening">Browse full films <ChevronDown size={17} aria-hidden="true"/></a>
         </div>
       </div>
-      <HeroStill image={heroFilm.image} title={heroFilm.title} credit="A film by Nina Paley" />
+      <HeroStill image={heroFilm.heroImage || heroFilm.image} title={heroFilm.title} credit="A film by Nina Paley" />
     </div>
   </section>
   <section className="screening" id="screening">
     <div className="shell">
       <FeatureFilmLibrary/>
       <section className="cinex-open-shorts" aria-label="Optional licensed short films">
-        <button type="button" className="cinex-shorts-toggle" aria-expanded={shortsOpen} onClick={() => setShortsOpen(value => !value)}>
-          <span>Explore 6 open shorts</span><small>Animated short films from Blender Studio</small><ChevronDown size={20} aria-hidden="true"/>
-        </button>
-        {shortsOpen && <OpenMovieLibrary/>}
+        <OpenMovieLibrary expanded={shortsOpen} onExpandChange={setShortsOpen} />
       </section>
     </div>
   </section>
 {browseOpen&&<section className="shell section" id="discover" tabIndex={-1}><div className="section-top"><div><h2>Discover more titles</h2><p className="section-desc"><strong>NOT FULL STREAMS.</strong> Find TV shows, anime and films, save them to your list, or look for legal viewing options.</p></div><div className="count" aria-live="polite">{results.length} titles</div></div><div className="tabs">{categories.map(c=><button key={c} className={category===c?'active':''} aria-pressed={category===c} onClick={()=>choose(c)}>{c}</button>)}</div><div className="filters"><input className="search" aria-label="Search titles" type="search" placeholder="Search titles and genres" value={search} onChange={e=>setSearch(e.target.value)}/><select className="select" aria-label="Genre" value={genre} onChange={e=>setGenre(e.target.value)}>{genres.map(g=><option key={g}>{g}</option>)}</select><select className="select" aria-label="Sort" value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="rating">Top rated</option><option value="newest">Newest</option><option value="az">A–Z</option></select><button className="btn" onClick={()=>setRefresh(v=>v+1)} aria-label="Refresh collection">↻</button></div>
 {loading?<div className="empty" role="status">Loading titles…</div>:error?<div className="empty">{error}<div className="actions" style={{justifyContent:'center'}}><button className="btn primary" onClick={()=>setRefresh(v=>v+1)}>TRY AGAIN</button></div></div>:results.length===0?<div className="empty">{category==='My List'?'Your list is empty. Save a few stories to get started.':'No titles match your search.'}</div>:<><div className="grid">{results.slice(0,limit).map(x=><article className="tile" key={x.key}><button className="poster" onClick={()=>open(x)} aria-label={'Explore '+x.title}>{x.image?<img src={x.image} alt={'Poster for '+x.title} loading="lazy"/>:<span>CINEX</span>}<span className="label">{x.kind}</span></button><div className="tile-meta"><span>{x.year}</span><b>{x.rating>0?'★ '+x.rating.toFixed(1):''}</b></div><h3>{x.title}</h3><div className="tile-bottom"><span>{x.genres.slice(0,2).join(' · ')||'Entertainment'}</span><button className="heart" onClick={()=>toggle(x)} aria-label={isSaved(x)?'Remove from My List':'Add to My List'}>{isSaved(x)?'♥':'♡'}</button></div></article>)}</div>{limit<results.length&&<div className="loadmore"><button className="btn" onClick={()=>setLimit(v=>v+20)}>LOAD MORE <ChevronDown size={17}/></button></div>}</>}</section>}
 </main>
-<footer className="footer"><div className="footer-grid"><div><div className="brand">CINE<span>X.</span></div><p>Free, licensed cinema and a separate guide to more titles.</p></div><div><div className="eyebrow">Designed and developed by PSMY</div></div></div><small>© 2026 CINEX BY PSMY. Independent portfolio project. All movie and series imagery belongs to its rights holders. CINEX does not host unlicensed commercial films or TV episodes.</small></footer>
+<footer className="footer"><div className="footer-grid"><div><div className="brand">CINE<span>X.</span></div><p>Free, licensed cinema and a separate guide to more titles.</p></div><div><div className="eyebrow">Designed and developed by PSMY</div><a className="cinex-art-credit" href="/stills/CREDITS.md" target="_blank" rel="noopener noreferrer">Artwork credits</a></div></div><small>© 2026 CINEX BY PSMY. Independent portfolio project. All movie and series imagery belongs to its rights holders. CINEX does not host unlicensed commercial films or TV episodes.</small></footer>
 {selected&&<div className="overlay" onClick={e=>{if(e.target===e.currentTarget)setSelected(null)}}><section ref={dialogRef} tabIndex={-1} className="dialog" role="dialog" aria-modal="true" aria-label={selected.title}><button className="dialog-close" aria-label="Close" onClick={()=>setSelected(null)}><X size={20}/></button><div className="dialog-cover" style={{backgroundImage:selected.backdrop?'linear-gradient(0deg,#111827,transparent),url("'+selected.backdrop+'")':''}}/><div className="dialog-body"><div className="eyebrow">{selected.kind} / {selected.year}</div><h2>{selected.title}</h2><div className="dialog-meta">★ {selected.rating?selected.rating.toFixed(1)+'/10 · ':''}{selected.genres.join(' · ')}</div><p>{selected.description||'Synopsis unavailable.'}</p><div className="dialog-actions"><button className="btn primary" onClick={()=>toggle(selected)}><Heart size={16}/>{isSaved(selected)?'SAVED TO MY LIST':'ADD TO MY LIST'}</button>{selected.trailer?<button className="btn" onClick={()=>setTrailer(!trailer)}><Play size={16}/>{trailer?'HIDE TRAILER':'PLAY OFFICIAL TRAILER'}</button>:<a className="btn" href={youtube(selected)} target="_blank" rel="noopener noreferrer">FIND OFFICIAL TRAILER ↗</a>}<a className="btn" href={watch(selected)} target="_blank" rel="noopener noreferrer">WHERE TO WATCH ↗</a>{selected.link&&<a className="btn" href={selected.link} target="_blank" rel="noopener noreferrer">SOURCE PAGE ↗</a>}</div>{trailer&&selected.trailer&&<div className="trailer"><iframe src={selected.trailer} title="Official trailer" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/></div>}<p className="fine">Commercial titles are discovery listings; their availability on legal streaming services varies by region.</p></div></section></div>}</>}

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Bookmark, Play, Search } from 'lucide-react';
 import { FEATURE_FILMS, formatFeatureRuntime, type FeatureFilm } from './featureFilms';
 import CINEXFilmPlayer from './CINEXFilmPlayer';
+import RailControls from './RailControls';
 import { useDialogFocus } from './useDialogFocus';
 
 const WATCHLIST_KEY = 'cinex-feature-film-list-v1';
@@ -92,7 +93,10 @@ export default function FeatureFilmLibrary() {
           <h2 id="feature-cinema-title">Available to watch in CINEX</h2>
           <p>Free, licensed full films. Select a title to open the CINEX player.</p>
         </div>
-        <span className="feature-film-count">{CINEX_FEATURES.length} full films available</span>
+        <div className="cinex-shelf-meta">
+          <span className="feature-film-count">{CINEX_FEATURES.length} full films available</span>
+          <RailControls railId="full-film-rail" label="full films" count={matchingFilms.length} />
+        </div>
       </div>
 
       <div className="feature-toolbar">
@@ -120,7 +124,7 @@ export default function FeatureFilmLibrary() {
 
       <p className="cinex-visually-hidden" role="status">{isFiltered ? `${matchingFilms.length} of ${CINEX_FEATURES.length} full films shown` : ''}</p>
       {matchingFilms.length ? (
-        <div className="feature-film-grid" aria-label="Full-length movie selection">
+        <div className="feature-film-grid cinex-rail" id="full-film-rail" role="region" aria-label="Full-length movie selection">
           {matchingFilms.map(movie => {
             const saved = savedIds.includes(movie.id);
             return (

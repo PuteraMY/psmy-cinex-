@@ -334,7 +334,7 @@ test('open movies shelf remains selectable at 320px without horizontal overflow'
 test('watch homepage shows only actual CINEX streams, with matching hero art and title', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /SITA SINGS/ })).toBeVisible();
-  await expect(page.locator('.hero-bg')).toHaveAttribute('style', /RzTg7YXuy34/);
+  await expect(page.locator('.hero-bg')).toHaveAttribute('style', /sita-press\.webp/);
   await expect(page.locator('.feature-film-card')).toHaveCount(4);
   await expect(page.locator('.feature-film-count')).toContainText('4 full films available');
   await expect(page.locator('#discover')).toHaveCount(0);

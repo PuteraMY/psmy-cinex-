@@ -19,6 +19,7 @@ export type FeatureFilm = {
   nativeSource?: { url: string; type: 'video/mp4' | 'video/ogg' | 'video/webm'; host: string };
   alternateSource?: string;
   image: string;
+  heroImage?: string;
   provider: string;
   sourceUrl: string;
   filmSite: string;
@@ -117,6 +118,7 @@ export const FEATURE_FILMS: readonly FeatureFilm[] = [
   },
   {
     id: 'sita-sings-the-blues',
+    heroImage: '/stills/sita-press.webp',
     title: 'Sita Sings the Blues',
     year: 2008,
     minutes: 81,
