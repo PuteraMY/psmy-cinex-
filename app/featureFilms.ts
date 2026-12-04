@@ -102,9 +102,9 @@ export const FEATURE_FILMS: readonly FeatureFilm[] = [
     synopsis: 'What happens when academic knowledge is locked behind expensive publishing paywalls? A documentary about access to research.',
     embedUrl: 'https://www.youtube-nocookie.com/embed/NBFFa9Tc12c',
     nativeSource: {
-      url: 'https://upload.wikimedia.org/wikipedia/commons/b/bb/2018_documentary_%27Paywall_%E2%80%93_The_Business_of_Scholarship%27.ogg',
-      type: 'video/ogg',
-      host: 'Wikimedia Commons · licensed Ogg stream',
+      url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bb/2018_documentary_%27Paywall_%E2%80%93_The_Business_of_Scholarship%27.ogg/2018_documentary_%27Paywall_%E2%80%93_The_Business_of_Scholarship%27.ogg.240p.vp9.webm',
+      type: 'video/webm',
+      host: 'Wikimedia Commons · 240p open-license stream',
     },
     alternateSource: 'https://archive.org/details/PaywallTheBusinessOfScholarshipFinalMovieMastered',
     image: 'https://i.ytimg.com/vi/NBFFa9Tc12c/hqdefault.jpg',
@@ -114,7 +114,7 @@ export const FEATURE_FILMS: readonly FeatureFilm[] = [
     creator: 'Jason Schmitt / Paywall: The Business of Scholarship',
     license: 'Creative Commons BY 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    rightsNote: 'Published for free public and private viewing under CC BY 4.0 by its creators. CINEX streams the CC BY licensed Ogg copy from Wikimedia Commons directly in HTML5 where supported; fallback links retain attribution.',
+    rightsNote: 'Published for free public and private viewing under CC BY 4.0 by its creators. CINEX streams Wikimedia Commons’ 240p WebM transcode of the CC BY 4.0 documentary; the original master is linked separately.',
   },
   {
     id: 'sita-sings-the-blues',
@@ -126,20 +126,20 @@ export const FEATURE_FILMS: readonly FeatureFilm[] = [
     synopsis: 'An imaginative animated feature interweaving the Ramayana, shadow-puppet storytelling and the music of a bygone era.',
     embedUrl: 'https://www.youtube-nocookie.com/embed/RzTg7YXuy34',
     nativeSource: {
-      // Linked directly from the filmmaker's official free-download/watch page.
-      url: 'https://archive.org/download/Sita_Sings_the_Blues/Sita_Sings_the_Blues_480p_2150kbps.mp4',
-      type: 'video/mp4',
-      host: 'Internet Archive · filmmaker-linked full movie',
+      // The official Commons media page lists this complete 81-minute transcode.
+      url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e4/Sita_Sings_the_Blues.webm/Sita_Sings_the_Blues.webm.480p.vp9.webm',
+      type: 'video/webm',
+      host: 'Wikimedia Commons · 480p open-license stream',
     },
     alternateSource: 'https://www.sitasingstheblues.com/watch.html',
     image: 'https://i.ytimg.com/vi/RzTg7YXuy34/hqdefault.jpg',
     provider: 'YouTube · linked by the filmmaker',
-    sourceUrl: 'https://www.youtube.com/watch?v=RzTg7YXuy34',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sita_Sings_the_Blues.webm',
     filmSite: 'https://www.sitasingstheblues.com/watch.html',
     creator: 'Nina Paley / Sita Sings the Blues',
     license: 'Creative Commons BY-SA 3.0 (film)',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/us/',
-    rightsNote: 'The filmmaker offers this full movie for free on her official site. Certain musical recordings have separate rights restrictions, so CINEX uses only the filmmaker-linked full-film MP4 from Internet Archive; no redistribution or soundtrack modification.',
+    rightsNote: 'This is Wikimedia Commons’ full-film WebM transcode. The filmmaker’s official page also links alternate formats. CINEX attributes Nina Paley and does not rehost or alter the soundtrack.',
   },
 ];
 

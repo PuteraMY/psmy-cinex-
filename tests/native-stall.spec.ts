@@ -4,7 +4,7 @@ test('stalled feature stream exposes recovery instead of spinning forever', asyn
   // Hold the request open without media data to reproduce a silent CDN stall.
   let finish: () => void = () => {};
   const held = new Promise<void>(resolve => { finish = resolve; });
-  await page.route('https://archive.org/download/**', async route => {
+  await page.route('https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e4/Sita_Sings_the_Blues.webm/**', async route => {
     await held;
     await route.abort().catch(() => {});
   });

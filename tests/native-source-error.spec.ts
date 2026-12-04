@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('native source failure exposes licensed fallback', async ({ page }) => {
-  await page.route('https://archive.org/download/**', route => route.abort());
+  await page.route('https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e4/Sita_Sings_the_Blues.webm/**', route => route.abort());
   await page.goto('/');
   await page.getByRole('button', { name: 'Play full movie Sita Sings the Blues' }).click();
   const source = page.locator('.cinex-native-viewport video source');
@@ -14,7 +14,7 @@ test('native source failure exposes licensed fallback', async ({ page }) => {
 });
 
 test('audio-only decode is not represented as successful movie playback', async ({ page }) => {
-  await page.route('https://archive.org/download/**', route => route.abort());
+  await page.route('https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e4/Sita_Sings_the_Blues.webm/**', route => route.abort());
   await page.goto('/');
   await page.getByRole('button', { name: 'Play full movie Sita Sings the Blues' }).click();
   const player = page.locator('.cinex-native-player');

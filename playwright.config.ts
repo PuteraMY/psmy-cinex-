@@ -1,1 +1,20 @@
-import { defineConfig, devices } from '@playwright/test';export default defineConfig({testDir:'./tests',timeout:30000,use:{baseURL:'http://127.0.0.1:3000',trace:'retain-on-failure'},webServer:{command:'npm run dev -- --hostname 127.0.0.1',url:'http://127.0.0.1:3000',reuseExistingServer:!process.env.CI,timeout:120000},projects:[{name:'chromium',use:{...devices['Desktop Chrome']}},{name:'mobile-chrome',use:{...devices['Pixel 7']}}]});
+import { defineConfig, devices } from '@playwright/test';
+
+const useBuild = process.env.CINEX_PRODUCTION === '1';
+const baseURL = 'http://127.0.0.1:3000';
+
+export default defineConfig({
+  testDir: './tests',
+  timeout: 30_000,
+  use: { baseURL, trace: 'retain-on-failure' },
+  webServer: {
+    command: useBuild ? 'npm run start -- --hostname 127.0.0.1' : 'npm run dev -- --hostname 127.0.0.1',
+    url: baseURL,
+    reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
+  },
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'mobile-chrome', use: { ...devices['Pixel 7'] } },
+  ],
+});

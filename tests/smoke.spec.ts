@@ -429,9 +429,9 @@ test('licensed Paywall movie uses CINEX HTML5 player rather than YouTube', async
   await expect(media).toBeVisible();
   await expect(player.locator('iframe')).toHaveCount(0);
   await expect(media.locator('source')).toHaveAttribute(
-    'src', "https://upload.wikimedia.org/wikipedia/commons/b/bb/2018_documentary_%27Paywall_%E2%80%93_The_Business_of_Scholarship%27.ogg"
+    'src', "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bb/2018_documentary_%27Paywall_%E2%80%93_The_Business_of_Scholarship%27.ogg/2018_documentary_%27Paywall_%E2%80%93_The_Business_of_Scholarship%27.ogg.240p.vp9.webm"
   );
-  await expect(media.locator('source')).toHaveAttribute('type', 'video/ogg');
+  await expect(media.locator('source')).toHaveAttribute('type', 'video/webm');
   await expect(media).toHaveAttribute('controls', '');
   await expect(player).toContainText('CINEX PLAYER · FULL FEATURE');
   await expect(player).toContainText('Creative Commons BY 4.0');
@@ -449,14 +449,14 @@ test('switching CINEX films unmounts previous player and never embeds YouTube', 
   await page.goto('/');
   await page.getByRole('button', { name: 'Play full movie Sita Sings the Blues' }).click();
   await expect(page.locator('#feature-player video source')).toHaveAttribute(
-    'src', 'https://archive.org/download/Sita_Sings_the_Blues/Sita_Sings_the_Blues_480p_2150kbps.mp4'
+    'src', 'https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e4/Sita_Sings_the_Blues.webm/Sita_Sings_the_Blues.webm.480p.vp9.webm'
   );
   await expect(page.getByRole('dialog', { name: 'Now watching Sita Sings the Blues' })).toBeVisible();
   await expect(page.locator('#feature-player iframe')).toHaveCount(0);
   await page.getByRole('button', { name: 'Close player and return to library' }).click();
   await expect(page.locator('#feature-player video')).toHaveCount(0);
   await page.getByRole('button', { name: 'Play full movie Paywall: The Business of Scholarship' }).click();
-  await expect(page.locator('#feature-player video source')).toHaveAttribute('type', 'video/ogg');
+  await expect(page.locator('#feature-player video source')).toHaveAttribute('type', 'video/webm');
   await expect(page.locator('#feature-player iframe')).toHaveCount(0);
   await expect(page.locator('iframe[src*="youtube"]')).toHaveCount(0);
 });
