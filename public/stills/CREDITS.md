@@ -25,3 +25,18 @@
     © Blender Foundation / Caminandes Open Movie, CC BY 4.0.
 
 No film or audio files are stored here.
+
+## Additional catalogue artwork and third-party picks
+
+- `panopticon.webp`: *Panopticon* by Peter Vlemmix, resized/converted
+  from the [Wikimedia Commons source](https://commons.wikimedia.org/wiki/File:FULL_DOCUMENTARY_-_Panopticon_privacy_-_Peter_Vlemmix.webm),
+  [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- The English picks shelf links to rights-holder or licensed-provider pages.
+  Its art remains hosted by those providers and is not stored in this repository:
+  [Plex](https://watch.plex.tv/movie/the-man-from-earth-2007),
+  [LaserUnicorns](https://www.youtube.com/watch?v=bS5P_LAqiVg),
+  [Playfight](https://www.playfight.com/portfolio/code8/),
+  [Independent Online Cinema](https://www.youtube.com/watch?v=9H09xnhlCQU),
+  [Eric Kissack](https://eric-kissack.squarespace.com/directing/the-gunfighter)
+  and [The Corporation](https://thecorporation.com/see-it/).
+  The Hunt for Gollum is an independent fan film, not a studio release.

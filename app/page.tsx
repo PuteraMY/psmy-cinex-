@@ -3,6 +3,7 @@ import {useEffect,useMemo,useState} from 'react';
 import {ArrowUpRight,Heart,Play,X,ChevronDown} from 'lucide-react';
 import {useDialogFocus} from './useDialogFocus';
 import OpenMovieLibrary from './OpenMovieLibrary';
+import EnglishPicks from './EnglishPicks';
 import HeroStill from './HeroStill';
 import FeatureFilmLibrary from './FeatureFilmLibrary';
 import { FEATURE_FILMS, formatFeatureRuntime } from './featureFilms';
@@ -41,6 +42,7 @@ return <>
   <a className="brand" href="#home" aria-label="CINEX home">CINE<span>X.</span></a>
   <nav className="nav" aria-label="Main navigation">
     <a className="watch-free-nav" href="#screening">Watch Free</a>
+    <a className="english-picks-nav" href="#english-picks">English picks</a>
     <button type="button" className={browseOpen ? 'active' : ''} aria-expanded={browseOpen} onClick={jump}>Explore titles</button>
     {browseOpen && categories.map(c => <button key={c} className={category === c ? 'active' : ''} aria-pressed={category === c} onClick={() => { choose(c); jump(); }}>{c}{c === 'My List' && saved.length > 0 ? ' ' + saved.length : ''}</button>)}
   </nav>
@@ -65,6 +67,7 @@ return <>
   <section className="screening" id="screening">
     <div className="shell">
       <FeatureFilmLibrary/>
+      <EnglishPicks />
       <section className="cinex-open-shorts" aria-label="Optional licensed short films">
         <OpenMovieLibrary expanded={shortsOpen} onExpandChange={setShortsOpen} />
       </section>
