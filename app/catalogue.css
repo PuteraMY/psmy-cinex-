@@ -23,7 +23,7 @@ body { background: var(--cinex-ink); }
   height: auto; min-height: 66px; column-gap: 20px; background: var(--cinex-ink);
   border-color: var(--cinex-line); backdrop-filter: none;
 }
-.cinex-masthead .brand, .footer .brand { color: var(--cinex-paper); }
+.cinex-masthead .brand, .footer .brand { color: var(--cinex-paper); font-family: Georgia, serif; }
 .cinex-masthead .brand span, .footer .brand span { color: var(--cinex-ticket); }
 .cinex-masthead .nav { gap: clamp(9px, 1.6vw, 24px); align-items: center; }
 .cinex-masthead .nav button, .cinex-masthead .nav a.watch-free-nav {
@@ -50,7 +50,7 @@ body { background: var(--cinex-ink); }
   border-bottom: 1px solid currentColor; font-size: 12px; font-weight: 800; line-height: 1.25;
 }
 .cinex-program .hero h1 {
-  margin: 0; font-size: clamp(39px, 5.25vw, 88px); font-weight: 700;
+  margin: 0; font-family: Georgia, serif; font-size: clamp(39px, 5.25vw, 88px); font-weight: 700;
   letter-spacing: -.084em; line-height: .92; text-shadow: none; overflow-wrap: normal;
 }
 .cinex-program .cinex-hero-synopsis {
@@ -87,7 +87,7 @@ body { background: var(--cinex-ink); }
   align-items: flex-end; margin-bottom: 20px; gap: 12px; flex-direction: row;
 }
 .cinex-program .feature-cinema-top h2 {
-  font-size: clamp(26px, 3.15vw, 52px); line-height: 1.05; letter-spacing: -.052em;
+  font-family: Georgia, serif; font-size: clamp(26px, 3.15vw, 52px); line-height: 1.05; letter-spacing: -.052em;
   margin: 0 0 9px; color: var(--cinex-paper);
 }
 .cinex-program .feature-cinema-top p,
@@ -129,7 +129,17 @@ body { background: var(--cinex-ink); }
 }
 .cinex-program .feature-film-image[data-genre="Classic"] { background: repeating-linear-gradient(90deg, #283040 0 10px, #303949 10px 12px); }
 .cinex-program .feature-film-image[data-genre="Documentary"] { background: repeating-linear-gradient(135deg, #273541 0 12px, #2d3f4f 12px 14px); }
-.cinex-program .feature-film-image img[hidden] { display: none; }
+.feature-cover-fallback {
+  position: absolute; inset: 0; display: grid; place-content: center;
+  margin: 0; padding: 18px 12px; text-align: center; overflow-wrap: anywhere;
+  font: 700 clamp(14px, 2.1vw, 33px)/1.01 Georgia, serif;
+  letter-spacing: -.045em; color: #ede8e4;
+}
+.cinex-program .feature-film-image img {
+  position: relative; visibility: hidden;
+}
+.cinex-program .feature-film-image img[data-ready="true"] { visibility: visible; }
+.cinex-program .feature-film-image:has(img[data-ready="true"]) .feature-cover-fallback { visibility: hidden; }
 .cinex-program .feature-film-time {
   bottom: 7px; right: 7px; border: 0; padding: 3px 6px; background: #0c0d15ef; color: var(--cinex-paper);
 }

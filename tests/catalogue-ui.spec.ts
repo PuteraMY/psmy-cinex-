@@ -26,3 +26,14 @@ test('narrow programme fits the viewport and recovers from an empty filter', asy
   await expect(shelf.locator('.feature-film-card').first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test('unavailable thumbnail keeps a legible cover and does not block playback entry', async ({ page }) => {
+  await page.route('**/hqdefault.jpg', route => route.abort());
+  await page.goto('/');
+  const card = page.locator('.feature-film-card').filter({ has: page.getByRole('heading', { name: 'Sita Sings the Blues' }) });
+  await card.scrollIntoViewIfNeeded();
+  await expect(card.locator('.feature-cover-fallback')).toBeVisible();
+  await expect(card.locator('img')).toBeHidden();
+  await card.getByRole('button', { name: 'Play full movie Sita Sings the Blues' }).click();
+  await expect(page.getByRole('dialog', { name: 'Now watching Sita Sings the Blues' })).toBeVisible();
+});

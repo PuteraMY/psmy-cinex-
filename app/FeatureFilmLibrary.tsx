@@ -126,7 +126,11 @@ export default function FeatureFilmLibrary() {
             return (
               <article className={'feature-film-card' + (selectedId === movie.id ? ' watching' : '')} key={movie.id}>
                 <div className="feature-film-image" data-genre={movie.type}>
-                  <img src={movie.image} alt="" loading="lazy" decoding="async" onError={event => { event.currentTarget.hidden = true; }} />
+                  <span className="feature-cover-fallback" aria-hidden="true">{movie.title}</span>
+                  <img src={movie.image} alt="" loading="lazy" decoding="async"
+                    ref={img => { if (img?.complete && img.naturalWidth) img.dataset.ready = 'true'; }}
+                    onLoad={event => { event.currentTarget.dataset.ready = 'true'; }}
+                    onError={event => { delete event.currentTarget.dataset.ready; }} />
                   <span className="feature-film-time">{formatFeatureRuntime(movie.minutes)}</span>
                 </div>
                 <div className="feature-film-body">

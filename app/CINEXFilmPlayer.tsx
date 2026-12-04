@@ -134,7 +134,19 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
           onTimeUpdate={updatePosition}
           onDurationChange={onMetadata}
           onPlay={() => setState('buffering')}
-          onPlaying={() => { setState('playing'); setPlaying(true); }}
+          onPlaying={event => {
+            // A browser may decode the audio track but not the video codec.
+            // Do not claim the movie plays when there is no video track.
+            const element = event.currentTarget;
+            if (element.videoWidth === 0) {
+              setState('unavailable');
+              setPlaying(false);
+              element.pause();
+              return;
+            }
+            setState('playing');
+            setPlaying(true);
+          }}
           onPause={() => { setState(current => current === 'unavailable' ? current : 'paused'); setPlaying(false); updatePosition(); }}
           onWaiting={() => setState(current => current === 'unavailable' ? current : 'buffering')}
           onEnded={() => {

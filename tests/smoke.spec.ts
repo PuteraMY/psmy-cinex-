@@ -303,7 +303,14 @@ test('film selection switches official embeds and updates license and source lin
     await expect(page.locator('.open-movie-credits')).toContainText(item.license);
     await expect(page.getByRole('link', { name: 'OPEN ON BLENDER' }))
       .toHaveAttribute('href', 'https://video.blender.org/w/' + item.id);
-    await expect(page.getByRole('button', { name: 'USE DIRECT PLAYER' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'USE DIRECT PLAYER' }).click();
+    const player = page.getByLabel(item.name + ' film player');
+    await expect(player).toBeVisible();
+    await expect(player.locator('source')).toHaveAttribute(
+      'src', /^https:\/\/video\.blender\.org\/object-storage\/web_videos\/[a-f0-9-]+-480\.mp4$/
+    );
+    await page.getByRole('button', { name: 'BLENDER PLAYER', exact: true }).click();
+    await expect(page.locator('#screening iframe')).toBeVisible();
   }
 
   await page.getByRole('button', { name: 'Watch Big Buck Bunny' }).click();
