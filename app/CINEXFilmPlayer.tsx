@@ -12,6 +12,16 @@ const formatTime = (seconds: number) => {
 };
 type PlayerState = 'loading' | 'ready' | 'playing' | 'paused' | 'buffering' | 'ended' | 'unavailable';
 
+const mediaErrorDescription = (code?: number) => {
+  switch (code) {
+    case 1: return 'Playback was interrupted before the movie finished loading.';
+    case 2: return 'The video host or network interrupted the stream. Check your connection or try the licensed source.';
+    case 3: return 'The browser received the video but could not decode this format.';
+    case 4: return 'This browser cannot play the supplied video format or source.';
+    default: return 'The browser could not identify why this movie failed to load.';
+  }
+};
+
 export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
   const video = useRef<HTMLVideoElement | null>(null);
   const container = useRef<HTMLDivElement | null>(null);
@@ -21,6 +31,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
   const [playing, setPlaying] = useState(false);
   const [savedPosition, setSavedPosition] = useState(0);
   const [fullScreen, setFullScreen] = useState(false);
+  const [mediaError, setMediaError] = useState('');
 
   useEffect(() => {
     try {
@@ -130,7 +141,12 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
             setSavedPosition(0);
             savePosition(0);
           }}
-          onError={() => { setState('unavailable'); setPlaying(false); }}
+          onError={() => {
+            const code = video.current?.error?.code;
+            setMediaError(mediaErrorDescription(code));
+            setState('unavailable');
+            setPlaying(false);
+          }}
         >
           <source src={film.nativeSource.url} type={film.nativeSource.type} />
           Your browser does not support this video format.
@@ -160,7 +176,8 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
       </div>
       {state === 'unavailable' && (
         <div className="cinex-native-error" role="alert">
-          <p>This movie could not load in the CINEX player. It may be blocked by the video host or unsupported in this browser.</p>
+          <p>This movie could not load in the CINEX player.</p>
+          <p className="cinex-media-error-detail">{mediaError || mediaErrorDescription()}</p>
           <div className="actions">
             <a className="btn primary" target="_blank" rel="noopener noreferrer"
               href={film.alternateSource || film.sourceUrl}>OPEN LICENSED SOURCE</a>
