@@ -437,3 +437,28 @@ test('feature cinema is usable on 320px mobile without page overflow', async ({ 
   const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(pageWidth).toBeLessThanOrEqual(320);
 });
+
+
+test('native CINEX resume waits for metadata before seeking to the saved position', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Play full movie Sita Sings the Blues' }).click();
+  const video = page.locator('#feature-player video');
+  await expect(video).toBeVisible();
+  await page.evaluate(() => localStorage.setItem('cinex-full-film-progress-v1-sita-sings-the-blues', '72'));
+  await page.reload();
+  await page.getByRole('button', { name: 'Play full movie Sita Sings the Blues' }).click();
+  await expect(page.getByRole('button', { name: 'Resume Sita Sings the Blues from 1:12' })).toBeVisible();
+  await video.evaluate(element => {
+    const media = element as HTMLVideoElement;
+    Object.defineProperty(media, 'readyState', { configurable: true, get: () => 0 });
+    Object.defineProperty(media, 'HAVE_METADATA', { configurable: true, value: 1 });
+    Object.defineProperty(media, 'duration', { configurable: true, get: () => 4891 });
+    Object.defineProperty(media, 'currentTime', { configurable: true, get: () => 0, set: (value: number) => { media.dataset.seek = String(value); } });
+    media.play = () => { media.dispatchEvent(new Event('playing')); return Promise.resolve(); };
+  });
+  await page.getByRole('button', { name: 'Resume Sita Sings the Blues from 1:12' }).click();
+  await expect.poll(() => video.getAttribute('data-seek')).toBeNull();
+  await video.evaluate(element => element.dispatchEvent(new Event('loadedmetadata')));
+  await expect.poll(() => video.getAttribute('data-seek')).toBe('72');
+  await expect(page.locator('#feature-player .cinex-playback-status')).toHaveText('Playing');
+});

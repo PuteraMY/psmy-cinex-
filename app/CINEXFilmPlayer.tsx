@@ -53,11 +53,27 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
   const resume = async () => {
     const element = video.current;
     if (!element) return;
-    if (savedPosition > 0 && element.readyState >= element.HAVE_METADATA &&
-        Number.isFinite(element.duration) && savedPosition < element.duration - 8) {
-      try { element.currentTime = savedPosition; } catch { /* Source may disallow seeking. */ }
-    }
     try {
+      if (savedPosition > 0) {
+        // preload="metadata" is asynchronous. Wait for metadata before restoring
+        // the saved time, otherwise an early Resume tap silently starts at zero.
+        if (element.readyState < element.HAVE_METADATA) {
+          await new Promise<void>((resolve, reject) => {
+            const cleanup = () => {
+              element.removeEventListener('loadedmetadata', onReady);
+              element.removeEventListener('error', onError);
+            };
+            const onReady = () => { cleanup(); resolve(); };
+            const onError = () => { cleanup(); reject(new Error('Media metadata failed to load')); };
+            element.addEventListener('loadedmetadata', onReady, { once: true });
+            element.addEventListener('error', onError, { once: true });
+            if (element.readyState >= element.HAVE_METADATA) onReady();
+          });
+        }
+        if (Number.isFinite(element.duration) && savedPosition < element.duration - 8) {
+          try { element.currentTime = savedPosition; } catch { /* Source may disallow seeking. */ }
+        }
+      }
       await element.play();
       // The browser's "playing" event confirms playback; play() alone does not.
     } catch { setState('unavailable'); setPlaying(false); }
