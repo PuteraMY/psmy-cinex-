@@ -437,3 +437,21 @@ test('feature cinema is usable on 320px mobile without page overflow', async ({ 
   const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(pageWidth).toBeLessThanOrEqual(320);
 });
+
+
+test('native CINEX playback state is announced accessibly without announcing every time tick', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Play full movie Sita Sings the Blues' }).click();
+  const video = page.locator('#feature-player video');
+  const status = page.locator('#feature-player .cinex-playback-status');
+  await expect(status).toHaveAttribute('role', 'status');
+  await expect(status).toHaveAttribute('aria-live', 'polite');
+  await expect(status).toHaveAttribute('aria-atomic', 'true');
+  await video.evaluate(element => element.dispatchEvent(new Event('waiting')));
+  await expect(status).toHaveText('Buffering…');
+  await video.evaluate(element => element.dispatchEvent(new Event('playing')));
+  await expect(status).toHaveText('Playing');
+  // The playback clock is deliberately outside the live region to avoid
+  // screen-reader announcements on every timeupdate event.
+  await expect(page.locator('#feature-player .cinex-playback-clock')).not.toHaveAttribute('aria-live', 'polite');
+});
