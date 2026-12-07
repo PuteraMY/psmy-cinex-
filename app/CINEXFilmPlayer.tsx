@@ -150,7 +150,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
           aria-label={fullScreen ? 'Exit fullscreen' : 'Enter fullscreen'}>
           {fullScreen ? 'EXIT FULLSCREEN' : 'FULLSCREEN'}
         </button>
-        <span role="status" className="cinex-playback-status">
+        <span role="status" aria-live="polite" aria-atomic="true" className="cinex-playback-status">
           {state === 'unavailable' ? 'Source unavailable' : state === 'buffering' ? 'Buffering…' :
             state === 'loading' ? 'Loading source…' : state.charAt(0).toUpperCase() + state.slice(1)}
         </span>
