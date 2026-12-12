@@ -313,9 +313,10 @@ test('feature cinema shows three full-length licensed films, not trailers', asyn
   const cinema = page.locator('.feature-cinema');
   await expect(cinema.getByRole('heading', { name: 'Pick your film. Press play.' })).toBeVisible();
   await expect(page.locator('.feature-film-card')).toHaveCount(3);
-  for (const title of ['Valkaama', 'Paywall: The Business of Scholarship', 'Sita Sings the Blues']) {
+  for (const title of ['Valkaama', 'Paywall: The Business of Scholarship']) {
     await expect(cinema.getByRole('button', { name: 'Play full movie ' + title })).toBeVisible();
   }
+  await expect(cinema.getByRole('button', { name: 'Review availability Sita Sings the Blues' })).toBeVisible();
   await expect(cinema.getByText('1h 33m')).toBeVisible();
   await expect(cinema.getByText('1h 5m')).toBeVisible();
   await expect(cinema.getByText('1h 21m')).toBeVisible();
@@ -346,9 +347,9 @@ test('licensed Paywall movie uses CINEX HTML5 player rather than YouTube', async
 
 test('switching films stops prior CINEX player and marks provider-only titles honestly', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Play full movie Sita Sings the Blues' }).click();
+  await page.getByRole('button', { name: 'Play full movie Paywall: The Business of Scholarship' }).click();
   await expect(page.locator('#feature-player video source')).toHaveAttribute(
-    'src', 'https://archive.org/download/Sita_Sings_the_Blues/Sita_Sings_the_Blues_480p_2150kbps.mp4'
+    'src', "https://commons.wikimedia.org/wiki/Special:Redirect/file/2018_documentary_%27Paywall_%E2%80%93_The_Business_of_Scholarship%27.ogg"
   );
   await expect(page.locator('#feature-player iframe')).toHaveCount(0);
   await page.getByRole('button', { name: 'Play full movie Valkaama' }).click();
@@ -363,19 +364,19 @@ test('switching films stops prior CINEX player and marks provider-only titles ho
 
 test('native film error offers licensed source link rather than fake playback', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Play full movie Sita Sings the Blues' }).click();
+  await page.getByRole('button', { name: 'Play full movie Paywall: The Business of Scholarship' }).click();
   const video = page.locator('#feature-player video');
   await expect(video).toBeVisible();
   await video.evaluate(element => element.dispatchEvent(new Event('error')));
   const recovery = page.locator('#feature-player [role="alert"]');
   await expect(recovery).toContainText('could not load');
   await expect(recovery.getByRole('link', { name: 'OPEN LICENSED SOURCE' }))
-    .toHaveAttribute('href', 'https://www.sitasingstheblues.com/watch.html');
+    .toHaveAttribute('href', 'https://archive.org/details/PaywallTheBusinessofScholarshipFinalMovieMastered');
 });
 
 test('native CINEX player stores watched position for a later session', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Play full movie Sita Sings the Blues' }).click();
+  await page.getByRole('button', { name: 'Play full movie Paywall: The Business of Scholarship' }).click();
   const video = page.locator('#feature-player video');
   await expect(video).toBeVisible();
   // Deterministic UI state test; does not certify playback from the remote host.
@@ -388,11 +389,11 @@ test('native CINEX player stores watched position for a later session', async ({
   await expect(page.locator('#feature-player').getByLabel('Video playback time'))
     .toContainText('1:12');
   await expect.poll(() => page.evaluate(() =>
-    localStorage.getItem('cinex-full-film-progress-v1-sita-sings-the-blues')
+    localStorage.getItem('cinex-full-film-progress-v1-paywall')
   )).toBe('72');
   await page.reload();
-  await page.getByRole('button', { name: 'Play full movie Sita Sings the Blues' }).click();
-  await expect(page.getByRole('button', { name: 'Resume Sita Sings the Blues from 1:12' })).toBeVisible();
+  await page.getByRole('button', { name: 'Play full movie Paywall: The Business of Scholarship' }).click();
+  await expect(page.getByRole('button', { name: 'Resume Paywall: The Business of Scholarship from 1:12' })).toBeVisible();
 });
 
 test('full movie search, genre and saved filters work without affecting discovery', async ({ page }) => {
@@ -416,10 +417,10 @@ test('full movie search, genre and saved filters work without affecting discover
 test('feature cinema watchlist and last-selected title persist across reload', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Add to full movie watchlist: Sita Sings the Blues' }).click();
-  await page.getByRole('button', { name: 'Play full movie Sita Sings the Blues' }).click();
+  await page.getByRole('button', { name: 'Play full movie Paywall: The Business of Scholarship' }).click();
   await page.reload();
   await expect(page.locator('#feature-player iframe')).toHaveCount(0);
-  await expect(page.locator('.feature-recent')).toContainText('Sita Sings the Blues');
+  await expect(page.locator('.feature-recent')).toContainText('Paywall: The Business of Scholarship');
   await expect(page.getByRole('button', { name: 'Remove from full movie watchlist: Sita Sings the Blues' }))
     .toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('heading', { name: 'CINEX QA Alpha' })).toBeVisible();

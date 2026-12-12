@@ -24,6 +24,8 @@ export type FeatureFilm = {
   license: string;
   licenseUrl: string;
   rightsNote: string;
+  /** Blocks playback when any included audio component still needs rights clearance. */
+  playbackGate: 'enabled' | 'rights-review';
 };
 
 export const FEATURE_FILMS: readonly FeatureFilm[] = [
@@ -43,6 +45,7 @@ export const FEATURE_FILMS: readonly FeatureFilm[] = [
     license: 'Creative Commons BY-SA 3.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
     rightsNote: 'The original filmmakers released the full 93-minute film under CC BY-SA 3.0. CINEX embeds an existing full-film upload and credits the filmmakers; playback is subject to YouTube availability.',
+    playbackGate: 'enabled',
   },
   {
     id: 'paywall',
@@ -66,6 +69,7 @@ export const FEATURE_FILMS: readonly FeatureFilm[] = [
     license: 'Creative Commons BY 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
     rightsNote: 'Published for free public and private viewing under CC BY 4.0 by its creators. CINEX streams the CC BY licensed Ogg copy from Wikimedia Commons directly in HTML5 where supported; fallback links retain attribution.',
+    playbackGate: 'enabled',
   },
   {
     id: 'sita-sings-the-blues',
@@ -89,7 +93,8 @@ export const FEATURE_FILMS: readonly FeatureFilm[] = [
     creator: 'Nina Paley / Sita Sings the Blues',
     license: 'Creative Commons BY-SA 3.0 (film)',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/us/',
-    rightsNote: 'The filmmaker offers this full movie for free on her official site. Certain musical recordings have separate rights restrictions, so CINEX uses only the filmmaker-linked full-film MP4 from Internet Archive; no redistribution or soundtrack modification.',
+    rightsNote: 'The filmmaker offers this full movie for free on her official site. Certain musical recordings have separate rights restrictions, so CINEX keeps playback on hold until the rights for every included musical recording and composition are documented; no redistribution or soundtrack modification.',
+    playbackGate: 'rights-review',
   },
 ];
 

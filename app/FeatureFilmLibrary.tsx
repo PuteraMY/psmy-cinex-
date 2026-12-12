@@ -110,12 +110,12 @@ export default function FeatureFilmLibrary() {
                   <span className="feature-film-time">{formatFeatureRuntime(movie.minutes)}</span>
                 </div>
                 <div className="feature-film-body">
-                  <p className="feature-film-meta">{movie.year} · {movie.type} · {movie.nativeSource ? 'CINEX Player' : 'Provider player'}</p>
+                  <p className="feature-film-meta">{movie.year} · {movie.type} · {movie.playbackGate === 'rights-review' ? 'Rights review · playback on hold' : movie.nativeSource ? 'CINEX Player' : 'Provider player'}</p>
                   <h4>{movie.title}</h4>
                   <p className="feature-film-description">{movie.synopsis}</p>
                   <div className="feature-film-actions">
-                    <button type="button" className="btn primary" aria-label={'Play full movie ' + movie.title}
-                      onClick={() => playFilm(movie)}>{movie.nativeSource ? 'WATCH IN CINEX' : 'OPEN PROVIDER PLAYER'}</button>
+                    <button type="button" className="btn primary" aria-label={movie.playbackGate === 'rights-review' ? 'Review availability ' + movie.title : 'Play full movie ' + movie.title}
+                      onClick={() => playFilm(movie)}>{movie.playbackGate === 'rights-review' ? 'VIEW AVAILABILITY' : movie.nativeSource ? 'WATCH IN CINEX' : 'OPEN PROVIDER PLAYER'}</button>
                     <button type="button" className="feature-save"
                       aria-label={(saved ? 'Remove from' : 'Add to') + ' full movie watchlist: ' + movie.title}
                       aria-pressed={saved} onClick={() => toggleSaved(movie.id)}
