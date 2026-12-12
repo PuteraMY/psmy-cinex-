@@ -103,24 +103,6 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
     );
   }
 
-  if (film.playbackGate === 'rights-review') {
-    return (
-      <div className="cinex-native-player" role="status" aria-live="polite">
-        <div className="cinex-native-caption">
-          <span>PLAYBACK ON HOLD</span>
-          <span>Rights review required</span>
-        </div>
-        <div className="cinex-native-error">
-          <p>We cannot start this film yet because rights for every included music recording and composition have not been documented. The film remains listed for discovery, but CINEX will not stream or embed this version while that review is open.</p>
-          <div className="actions">
-            <a className="btn primary" target="_blank" rel="noopener noreferrer" href={film.filmSite}>FILMMAKER RIGHTS INFORMATION</a>
-            <a className="btn" target="_blank" rel="noopener noreferrer" href={film.licenseUrl}>FILM LICENCE</a>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   if (!film.nativeSource) {
     return (
       <div className="cinex-native-player">
