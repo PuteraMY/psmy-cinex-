@@ -13,7 +13,7 @@ test('Sita remains discoverable but cannot start playback while soundtrack right
   await page.getByRole('button', { name: 'WATCH A FILM' }).click();
   await page.getByRole('button', { name: 'Review availability Sita Sings the Blues' }).click();
 
-  await expect(page.getByText('PLAYBACK ON HOLD')).toBeVisible();
+  await expect(page.getByText('PLAYBACK ON HOLD', { exact: true })).toBeVisible();
   await expect(page.getByText(/rights for every included music recording and composition have not been documented/i)).toBeVisible();
   await expect(page.locator('#feature-player video')).toHaveCount(0);
   await expect(page.locator('#feature-player iframe')).toHaveCount(0);
