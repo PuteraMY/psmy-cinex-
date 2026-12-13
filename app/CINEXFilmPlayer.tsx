@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { FeatureFilm } from './featureFilms';
+import { describeMediaError } from './mediaError';
 
 const progressKey = (id: string) => 'cinex-full-film-progress-v1-' + id;
 const formatTime = (seconds: number) => {
@@ -21,6 +22,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
   const [playing, setPlaying] = useState(false);
   const [savedPosition, setSavedPosition] = useState(0);
   const [fullScreen, setFullScreen] = useState(false);
+  const [mediaFailure, setMediaFailure] = useState('');
 
   useEffect(() => {
     try {
@@ -130,7 +132,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
             setSavedPosition(0);
             savePosition(0);
           }}
-          onError={() => { setState('unavailable'); setPlaying(false); }}
+          onError={(event) => { setMediaFailure(describeMediaError(event.currentTarget.error?.code)); setState('unavailable'); setPlaying(false); }}
         >
           <source src={film.nativeSource.url} type={film.nativeSource.type} />
           Your browser does not support this video format.
@@ -160,7 +162,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
       </div>
       {state === 'unavailable' && (
         <div className="cinex-native-error" role="alert">
-          <p>This movie could not load in the CINEX player. It may be blocked by the video host or unsupported in this browser.</p>
+          <p>{mediaFailure || 'The browser could not start this media source. Try the licensed source link below.'}</p>
           <div className="actions">
             <a className="btn primary" target="_blank" rel="noopener noreferrer"
               href={film.alternateSource || film.sourceUrl}>OPEN LICENSED SOURCE</a>
