@@ -20,7 +20,7 @@ test('native player explains a network media failure without claiming playback',
     element.dispatchEvent(new Event('error'));
   });
 
-  await expect(page.getByRole('alert')).toContainText('could not be fetched from its media host');
+  await expect(page.locator('#feature-player .cinex-native-error')).toContainText('could not be fetched from its media host');
   await expect(page.getByRole('link', { name: 'OPEN LICENSED SOURCE' })).toHaveAttribute('href', /archive\.org/);
 });
 
@@ -34,5 +34,5 @@ test('native player distinguishes unsupported media from a network failure', asy
     Object.defineProperty(element, 'error', { configurable: true, value: { code: 4 } });
     element.dispatchEvent(new Event('error'));
   });
-  await expect(page.getByRole('alert')).toContainText('does not support the supplied media format');
+  await expect(page.locator('#feature-player .cinex-native-error')).toContainText('does not support the supplied media format');
 });
