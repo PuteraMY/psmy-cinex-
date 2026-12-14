@@ -368,7 +368,7 @@ test('native film error offers licensed source link rather than fake playback', 
   await expect(video).toBeVisible();
   await video.evaluate(element => element.dispatchEvent(new Event('error')));
   const recovery = page.locator('#feature-player [role="alert"]');
-  await expect(recovery).toContainText('could not load');
+  await expect(recovery).toContainText('could not start this media source');
   await expect(recovery.getByRole('link', { name: 'OPEN LICENSED SOURCE' }))
     .toHaveAttribute('href', 'https://www.sitasingstheblues.com/watch.html');
 });
