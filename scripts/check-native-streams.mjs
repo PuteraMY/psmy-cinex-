@@ -6,6 +6,7 @@
  * This is a host/CDN diagnostic, not proof of browser playback. Browser CORS,
  * codec decoding, audio output and Android compatibility still need real-device QA.
  */
+const origin = 'https://psmy-cinex.vercel.app';
 const sources = [
   {
     id: 'paywall',
@@ -28,7 +29,11 @@ for (const source of sources) {
   try {
     const response = await fetch(source.url, {
       method: 'GET',
-      headers: { Range: 'bytes=0-0', 'User-Agent': 'CINEX-native-stream-preflight/1.0' },
+      headers: {
+        Range: 'bytes=0-0',
+        Origin: origin,
+        'User-Agent': 'CINEX-native-stream-preflight/1.0',
+      },
       redirect: 'follow',
       signal: controller.signal,
     });
@@ -37,21 +42,22 @@ for (const source of sources) {
     const acceptRanges = response.headers.get('accept-ranges') || '';
     const cors = response.headers.get('access-control-allow-origin') || '';
     const length = response.headers.get('content-length') || '';
-    const rangeOk = response.status === 206 && /^bytes\\s+0-0\\//i.test(range);
-    const typeOk = type === source.expected || type === 'application/ogg' && source.expected === 'video/ogg';
-    const corsOk = cors === '*' || cors.length > 0;
+    const rangeOk = response.status === 206 && /^bytes\s+0-0\//i.test(range);
+    const typeOk = type === source.expected || (type === 'application/ogg' && source.expected === 'video/ogg');
+    const corsOk = cors === '*' || cors === origin;
     const ok = rangeOk && typeOk && corsOk;
 
     console.log(JSON.stringify({
       source: source.id,
       status: response.status,
+      finalHost: new URL(response.url).host,
       contentType: type || 'missing',
       expectedType: source.expected,
       contentRange: range || 'missing',
       acceptRanges: acceptRanges || 'not advertised',
       contentLength: length || 'unknown',
       accessControlAllowOrigin: cors || 'missing',
-      checks: { singleByteRange: rangeOk, mediaType: typeOk, corsHeaderPresent: corsOk },
+      checks: { singleByteRange: rangeOk, mediaType: typeOk, corsForProductionOrigin: corsOk },
       result: ok ? 'PASS' : 'REVIEW',
     }));
     if (!ok) failures += 1;
