@@ -33,7 +33,7 @@ for (const source of sources) {
       headers: {
         Range: 'bytes=0-0',
         Origin: origin,
-        'User-Agent': 'CINEX-native-stream-preflight/1.1',
+        'User-Agent': 'CINEX-native-stream-preflight/1.2',
       },
       redirect: 'follow',
       signal: controller.signal,
@@ -43,7 +43,7 @@ for (const source of sources) {
     const contentRange = response.headers.get('content-range') || '';
     const acceptRanges = response.headers.get('accept-ranges') || '';
     const allowOrigin = response.headers.get('access-control-allow-origin') || '';
-    const rangeOk = response.status === 206 && /^bytes\\s+0-0\\//i.test(contentRange);
+    const rangeOk = response.status === 206 && /^bytes\s+0-0\//i.test(contentRange);
     const typeOk = source.expected.includes(contentType);
     const cors = {
       advertised: Boolean(allowOrigin),
