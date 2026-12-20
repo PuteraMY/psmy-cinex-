@@ -21,6 +21,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
   const [playing, setPlaying] = useState(false);
   const [savedPosition, setSavedPosition] = useState(0);
   const [fullScreen, setFullScreen] = useState(false);
+  const [noVideoFrames, setNoVideoFrames] = useState(false);
 
   useEffect(() => {
     try {
@@ -41,6 +42,18 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
     setElapsed(element.currentTime);
     setLength(Number.isFinite(element.duration) ? element.duration : 0);
     savePosition(element.currentTime);
+  };
+
+  const onLoadedData = () => {
+    const element = video.current;
+    if (!element) return;
+    // Some browsers can expose audio metadata for a container whose video codec
+    // they cannot decode. Do not label that blank surface as a ready movie.
+    if (element.videoWidth === 0 || element.videoHeight === 0) {
+      setNoVideoFrames(true);
+      setState('unavailable');
+      setPlaying(false);
+    }
   };
 
   const onMetadata = () => {
@@ -120,6 +133,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
           playsInline
           preload="metadata"
           onLoadedMetadata={onMetadata}
+          onLoadedData={onLoadedData}
           onTimeUpdate={updatePosition}
           onDurationChange={onMetadata}
           onPlaying={() => { setState('playing'); setPlaying(true); }}
@@ -130,7 +144,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
             setSavedPosition(0);
             savePosition(0);
           }}
-          onError={() => { setState('unavailable'); setPlaying(false); }}
+          onError={() => { setNoVideoFrames(false); setState('unavailable'); setPlaying(false); }}
         >
           <source src={film.nativeSource.url} type={film.nativeSource.type} />
           Your browser does not support this video format.
@@ -160,7 +174,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
       </div>
       {state === 'unavailable' && (
         <div className="cinex-native-error" role="alert">
-          <p>This movie could not load in the CINEX player. It may be blocked by the video host or unsupported in this browser.</p>
+          <p>{noVideoFrames ? 'The source loaded, but this browser could not decode any video frames. Open the licensed source in a compatible player.' : 'This movie could not load in the CINEX player. It may be blocked by the video host or unsupported in this browser.'}</p>
           <div className="actions">
             <a className="btn primary" target="_blank" rel="noopener noreferrer"
               href={film.alternateSource || film.sourceUrl}>OPEN LICENSED SOURCE</a>
