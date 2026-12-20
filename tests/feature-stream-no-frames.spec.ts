@@ -14,7 +14,10 @@ test('CINEX reports a source with no decoded video frames', async ({ page }) => 
 
   const video = page.locator('#feature-player video');
   await expect(video).toBeVisible();
-  await expect(page.getByRole('alert')).toContainText(
+  // Next.js also renders a route-announcer with role="alert"; target the
+  // player's own alert to avoid an ambiguous strict-mode locator.
+  const playerAlert = page.locator('#feature-player .cinex-native-error[role="alert"]');
+  await expect(playerAlert).toContainText(
     'this browser could not decode any video frames',
     { timeout: 60_000 },
   );
