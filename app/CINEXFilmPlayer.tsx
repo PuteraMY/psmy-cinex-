@@ -125,6 +125,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
           onPlaying={() => { setState('playing'); setPlaying(true); }}
           onPause={() => { setState(current => current === 'unavailable' ? current : 'paused'); setPlaying(false); updatePosition(); }}
           onWaiting={() => setState('buffering')}
+          onStalled={() => setState(current => current === 'unavailable' ? current : 'buffering')}
           onEnded={() => {
             setState('ended'); setPlaying(false);
             setSavedPosition(0);
