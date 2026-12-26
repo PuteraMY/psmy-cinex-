@@ -21,6 +21,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
   const [playing, setPlaying] = useState(false);
   const [savedPosition, setSavedPosition] = useState(0);
   const [fullScreen, setFullScreen] = useState(false);
+  const [mediaError, setMediaError] = useState('');
 
   useEffect(() => {
     try {
@@ -130,7 +131,18 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
             setSavedPosition(0);
             savePosition(0);
           }}
-          onError={() => { setState('unavailable'); setPlaying(false); }}
+          onError={(event) => {
+            const code = event.currentTarget.error?.code;
+            const messages: Record<number, string> = {
+              1: 'Playback was interrupted before the source finished.',
+              2: 'A network error interrupted the licensed video stream.',
+              3: 'This browser could not decode the video or audio stream.',
+              4: 'This browser does not support the media source or its codec.',
+            };
+            setMediaError(code ? (messages[code] || 'The browser reported an unknown media error.') : 'The browser could not load this media source.');
+            setState('unavailable');
+            setPlaying(false);
+          }}
         >
           <source src={film.nativeSource.url} type={film.nativeSource.type} />
           Your browser does not support this video format.
@@ -160,7 +172,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
       </div>
       {state === 'unavailable' && (
         <div className="cinex-native-error" role="alert">
-          <p>This movie could not load in the CINEX player. It may be blocked by the video host or unsupported in this browser.</p>
+          <p>{mediaError || 'This movie could not load in the CINEX player. It may be blocked by the video host or unsupported in this browser.'}</p>
           <div className="actions">
             <a className="btn primary" target="_blank" rel="noopener noreferrer"
               href={film.alternateSource || film.sourceUrl}>OPEN LICENSED SOURCE</a>
