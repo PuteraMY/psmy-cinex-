@@ -50,6 +50,17 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
     setState('ready');
   };
 
+  const handlePause = () => {
+    const element = video.current;
+    if (!element) return;
+    // Keep the in-memory Resume action in sync with the persisted position.
+    // Previously it appeared only after a page reload read localStorage.
+    setSavedPosition(element.currentTime);
+    setState(current => current === 'unavailable' ? current : 'paused');
+    setPlaying(false);
+    updatePosition();
+  };
+
   const resume = async () => {
     const element = video.current;
     if (!element) return;
@@ -123,7 +134,7 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
           onTimeUpdate={updatePosition}
           onDurationChange={onMetadata}
           onPlaying={() => { setState('playing'); setPlaying(true); }}
-          onPause={() => { setState(current => current === 'unavailable' ? current : 'paused'); setPlaying(false); updatePosition(); }}
+          onPause={handlePause}
           onWaiting={() => setState('buffering')}
           onEnded={() => {
             setState('ended'); setPlaying(false);
