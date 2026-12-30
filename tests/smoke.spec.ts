@@ -331,14 +331,14 @@ test('licensed Paywall movie uses CINEX HTML5 player rather than YouTube', async
   await expect(media).toBeVisible();
   await expect(player.locator('iframe')).toHaveCount(0);
   await expect(media.locator('source')).toHaveAttribute(
-    'src', "https://commons.wikimedia.org/wiki/Special:Redirect/file/2018_documentary_%27Paywall_%E2%80%93_The_Business_of_Scholarship%27.ogg"
+    'src', "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bb/2018_documentary_%27Paywall_%E2%80%93_The_Business_of_Scholarship%27.ogg/2018_documentary_%27Paywall_%E2%80%93_The_Business_of_Scholarship%27.ogg.240p.vp9.webm"
   );
-  await expect(media.locator('source')).toHaveAttribute('type', 'video/ogg');
+  await expect(media.locator('source')).toHaveAttribute('type', 'video/webm');
   await expect(media).toHaveAttribute('controls', '');
   await expect(player).toContainText('CINEX PLAYER · FULL FEATURE');
   await expect(player).toContainText('Creative Commons BY 4.0');
   await expect(player.getByRole('link', { name: 'OPEN ORIGINAL PLAYER' })).toHaveAttribute(
-    'href', 'https://www.youtube.com/watch?v=NBFFa9Tc12c'
+    'href', "https://commons.wikimedia.org/wiki/File:2018_documentary_%27Paywall_%E2%80%93_The_Business_of_Scholarship%27.ogg"
   );
   await player.getByRole('button', { name: 'CLOSE PLAYER' }).click();
   await expect(player.locator('video')).toHaveCount(0);
