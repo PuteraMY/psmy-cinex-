@@ -120,6 +120,14 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
           playsInline
           preload="metadata"
           onLoadedMetadata={onMetadata}
+          onCanPlay={() => {
+            const element = video.current;
+            // canplay means playback may start, not that frames are already playing.
+            // Clear a stale buffering label only while the element remains paused.
+            if (element?.paused) {
+              setState(current => current === 'unavailable' ? current : 'ready');
+            }
+          }}
           onTimeUpdate={updatePosition}
           onDurationChange={onMetadata}
           onPlaying={() => { setState('playing'); setPlaying(true); }}
