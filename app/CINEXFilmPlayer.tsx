@@ -122,6 +122,12 @@ export default function CINEXFilmPlayer({ film }: { film: FeatureFilm }) {
           onLoadedMetadata={onMetadata}
           onTimeUpdate={updatePosition}
           onDurationChange={onMetadata}
+          onCanPlay={() => {
+            const element = video.current;
+            if (!element || element.paused) {
+              setState(current => current === 'unavailable' ? current : 'ready');
+            }
+          }}
           onPlaying={() => { setState('playing'); setPlaying(true); }}
           onPause={() => { setState(current => current === 'unavailable' ? current : 'paused'); setPlaying(false); updatePosition(); }}
           onWaiting={() => setState('buffering')}
